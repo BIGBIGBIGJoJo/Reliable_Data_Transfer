@@ -1,0 +1,9 @@
+{
+  "name": "reliable-data-transfer-demo",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": { "dev": "vite --host 127.0.0.1", "build": "vite build" },
+  "dependencies": { "react": "^19.2.0", "react-dom": "^19.2.0", "@phosphor-icons/react": "^2.1.10", "@fontsource/geist": "^5.2.6" },
+  "devDependencies": { "vite": "^7.1.0", "@vitejs/plugin-react": "^5.0.0", "tailwindcss": "^4.1.0", "@tailwindcss/vite": "^4.1.0" }
+}

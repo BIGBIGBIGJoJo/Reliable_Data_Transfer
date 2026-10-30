@@ -5,6 +5,19 @@ Extract the ZIP before running commands. Open a terminal in rdtsim_student,
 the folder containing run.py, grade.py and this file. All commands below run
 from that folder; no fixed username or installation path is required.
 
+LOCAL WEB DEMO (NO PACKAGE INSTALL NEEDED)
+
+From this project folder, run:
+  macOS / Linux: python3 web_demo/server.py
+  Windows: py -3 web_demo/server.py
+
+Open http://127.0.0.1:8765 in your browser. Keep the terminal open.
+The UI runs the original protocols live, explains packet recovery, runs both
+graders and displays the recorded experiments. Python 3.8+ is sufficient.
+See web_demo/README.md for the walkthrough and optional frontend development.
+
+The instructions below cover the original CLI and regenerating plots.
+
 1. INSTALL
 
 macOS / Linux:
@@ -64,6 +77,7 @@ rdtsim/, example/              Simulator and stop-and-wait example
 run.py, grade.py, evaluate.py  Run, grade and compare protocols
 tests/                        Additional recovery and boundary tests
 scripts/                      Experiment runner and report builder
+web_demo/                     Local web app, source, prebuilt UI and adapter tests
 requirements.txt              Dependencies for experiment plots
 requirements-authoring.txt    Additional report-building dependencies
 output/                       Latest report, deck and presentation guides

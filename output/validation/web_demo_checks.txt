@@ -1,0 +1,17 @@
+LOCAL WEB DEMO VERIFICATION - 30 October 2026
+
+Preservation: all 11 tracked protocol, simulator, example and CLI Python files
+match their pre-UI SHA-256 hashes (web_demo/module_hashes.json).
+Production frontend build: passed.
+Adapter tests: 3 test methods passed, including 9 original-vs-observed runs.
+Required graders: GBN and SR both pass through the web UI.
+HTTP checks: app, experiments, report and presentation return 200.
+Invalid simulation input: rejected with 400 and an inline UI message.
+Browser checks: loss recovery, corruption preset, experiment selection,
+late-delivery metric, presentation focus, both themes, 390px mobile layout.
+No page-level overflow at the tested mobile width.
+Primary text and button token pairs: contrast ratios all above 4.5:1.
+Original experimental results are explicitly labeled as recorded averages.
+Lighthouse was attempted but could not install because disk space was exhausted.
+No Lighthouse score or Core Web Vitals result is claimed.
+No Windows execution was available; its documented startup uses standard Python.
