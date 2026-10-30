@@ -1,0 +1,35 @@
+EXPERIMENT 4: TIMEOUT RELATIVE TO RTT
+
+Question
+How does the retransmission timeout relative to the round-trip time affect
+Go-Back-N and Selective Repeat throughput, retransmission overhead and p95
+application latency on a lossy bulk-transfer channel?
+
+Expectation recorded before running this sweep
+A timeout below RTT should cause unnecessary retransmissions while valid ACKs
+are still travelling. A value just above RTT should avoid those premature
+timeouts while recovering losses promptly. Larger values should reduce the
+risk of premature retransmission but make recovery from actual loss slower.
+The tradeoff may differ between GBN's single timer and SR's per-packet timers.
+The measured sweep will determine whether the expectation holds.
+
+Independent variable
+Sender TIMEOUT: 15, 20, 25, 30, 40, 60 and 80 simulated time units.
+These are 0.75, 1, 1.25, 1.5, 2, 3 and 4 times the RTT of 20.
+
+Controls
+Protocols: student.gbn and student.sr (as in the README's timeout example).
+Bulk workload: 500 messages, interval 0.1, message size 1000 bytes, no deadline.
+N=8; one-way delay=10; loss=0.1 in each direction; corruption=0; jitter=0.
+Seeds 0-9 for every configuration. This adds 14 x 10 = 140 simulation runs.
+Keep the supplied evaluator, simulator and protocol implementations unchanged.
+
+Outputs
+exp4_timeout.png, exp4_timeout.txt and exp4_timeout.csv.
+Each row reports the mean throughput, overhead, per-run p50/p95 latency,
+backlog and correctness count. Bulk late percentage is not applicable.
+Choose tradeoffs from the measured values, rather than assuming one universal
+optimal timeout. Check same-time timer/ACK ordering when TIMEOUT equals RTT.
+
+Reproduction from the project root
+python scripts/run_experiments.py --only exp4_timeout

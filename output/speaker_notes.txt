@@ -1,0 +1,140 @@
+SLIDE 1
+Planned time: 15 seconds
+
+This project implements Go-Back-N and Selective Repeat on the supplied unreliable channel. I will explain their recovery mechanisms, demonstrate correctness, and compare throughput and application delay across four experiments.
+
+Sources:
+README.md, project overview and Steps 5–6
+
+SLIDE 2
+Planned time: 35 seconds
+
+Sender A converts application messages into packets. Receiver B converts valid packets back into application data. Loss and corruption affect data and acknowledgements, so either direction can trigger recovery. The simulator checks that every message arrives exactly once and in order. Checksums detect damaged packets, sequence numbers identify data, acknowledgements record progress, and timers trigger retransmissions.
+
+Sources:
+README.md, interface and protocol requirements
+rdtsim/core.py, Packet and Simulator
+
+SLIDE 3
+Planned time: 50 seconds
+
+Both protocols keep several packets in flight. The difference appears at a gap. Go-Back-N accepts only the next expected sequence number. Its acknowledgement is cumulative, and its single timer covers the oldest outstanding packet. A timeout resends the outstanding window. Selective Repeat acknowledges packets individually and buffers valid packets beyond a gap. Each packet has its own timer. When the gap closes, the receiver delivers the contiguous buffered data in order. This uses more state but avoids resending packets already buffered.
+
+Sources:
+README.md, Steps 3–4
+student/gbn.py
+student/sr.py
+
+SLIDE 4
+Planned time: 40 seconds
+
+The sender queues application messages when its window is full and retains sent packets for retransmission. The base marks the oldest position blocking progress, while next_seq marks the next new sequence number. Their difference cannot exceed N. Both sides check corruption before trusting headers. The receiver acknowledges duplicates again when necessary, but never delivers them twice. This assignment uses increasing integer sequence numbers without wraparound.
+
+Sources:
+README.md, interface rules
+student/gbn.py
+student/sr.py
+
+SLIDE 5
+Planned time: 60 seconds
+
+Switch to the terminal in the project folder, with the virtual environment active. Run python grade.py student.gbn, then python grade.py student.sr. Point to ALL SCENARIOS PASSED after each command. Five scenarios and three seeds per protocol give thirty runs: perfect channel, loss, corruption, combined faults, and heavy loss. Every run checks exact-once, in-order delivery. On the stress channel, Go-Back-N sends 7.11 data packets per message, compared with 3.38 for Selective Repeat. Both recover correctly, but the retransmission cost differs. Ten regression tests also pass, including lost ACKs, duplicate ACKs, receiver windows and reordering. Return to the slides.
+
+Sources:
+output/validation/grade_gbn.txt
+output/validation/grade_sr.txt
+output/validation/unittest.txt
+grade.py, SCENARIOS
+
+SLIDE 6
+Planned time: 35 seconds
+
+Four experiments vary loss, window size, workload, and timeout. Every setting uses five hundred messages and ten seeds. Stop-and-wait is a fixed N equals one baseline; the timeout sweep compares only GBN and SR. Delay is ten each way, with no jitter or corruption. Timeout is forty except in Experiment Four. All five hundred and twenty runs deliver correctly. Throughput is messages per simulated time unit; overhead is data transmissions per message. The reported p95 averages each run’s p95 latency from application submission to delivery, including sender queueing.
+
+Sources:
+output/experiments/commands.txt
+output/experiments/exp1_loss.csv
+output/experiments/exp2_window.csv
+output/experiments/exp3_workload.csv
+output/experiments/exp4_timeout.csv
+evaluate.py, average
+rdtsim/core.py, _stats
+
+SLIDE 7
+Planned time: 55 seconds
+
+First look at the perfect channel. Stop-and-wait reaches 0.0501 messages per time unit, close to one divided by RTT, or 0.05. Both pipelined protocols reach 0.3999, close to eight divided by twenty, or 0.4. Small finite-run effects explain the remaining difference. As loss increases, all protocols lose throughput because they spend more time waiting and retransmitting. At thirty percent loss, Go-Back-N sends 4.50 data packets for each message, while Selective Repeat sends 2.06. GBN repeats packets that arrived beyond a missing one because its receiver discarded them. SR keeps those valid packets and normally retransmits only the missing data. Loss also affects ACKs, so a receiver may need to acknowledge a duplicate after delivery.
+
+Sources:
+output/experiments/exp1_loss.csv
+output/experiments/exp1_loss.txt
+README.md, Experiment 1
+rdtsim/core.py, completion and statistics
+
+SLIDE 8
+Planned time: 45 seconds
+
+Increasing the window permits more work during one round trip. Selective Repeat grows from 0.0574 at N equals two to 0.4210 at N equals thirty-two. Go-Back-N also improves, so the measured curve does not show a complete plateau. Its gains become smaller as the retransmission window grows. At thirty-two, SR achieves 2.63 times the throughput of GBN. GBN’s overhead rises from 1.23 to 4.34, while SR stays close to 1.24. At windows two and four, GBN is slightly faster in these runs. A later cumulative ACK can cover an earlier lost ACK, whereas SR may keep its base waiting for the individual acknowledgement.
+
+Sources:
+output/experiments/exp2_window.csv
+output/experiments/exp2_window.txt
+student/gbn.py, cumulative ACK handling
+student/sr.py, individual ACK and window handling
+
+SLIDE 9
+Planned time: 55 seconds
+
+The best metric depends on the application. Bulk has no deadline, so late percentage is not applicable. Streaming sends every thirty-three time units with a deadline of one hundred and fifty. Both pipelined protocols have 0.0 percent late deliveries at the displayed precision, compared with 14.3 percent for stop-and-wait. Gaming has random arrivals and a tighter deadline of sixty. Its mean per-run p95 is 2658.2 for stop-and-wait, 85.7 for GBN, and 50.5 for SR. The late shares are 97.7, 11.1 and 2.5 percent. Chat is sparse, so all protocols have p95 fifty and zero late deliveries at the displayed precision. Throughput alone does not describe user experience.
+
+Sources:
+output/experiments/exp3_workload.csv
+output/experiments/exp3_workload.txt
+rdtsim/core.py, WORKLOADS and _stats
+
+SLIDE 10
+Planned time: 45 seconds
+
+Experiment Four varies timeout around RTT twenty. Timeout fifteen is fastest among the tested settings, but causes extra transmissions. GBN reaches 0.2711 messages per time unit with overhead 2.57; SR reaches 0.2584 with overhead 2.23. Above RTT, twenty-five is the fastest tested setting with lower overhead: 1.94 for GBN and 1.24 for SR. This is not a global optimum. Timeout twenty still has inflated overhead: on exact ties, a timer scheduled earlier can run before the returning ACK. Longer timeouts delay loss recovery. Aggressive retransmissions are unusually cheap here because the simulator has no serialization or congestion cost.
+
+Sources:
+output/experiments/exp4_timeout.csv
+output/experiments/exp4_timeout.txt
+output/experiments/exp4_plan.txt
+rdtsim/core.py, event scheduling and _channel_send
+
+SLIDE 11
+Planned time: 100 seconds
+
+Switch to the terminal. Run python run.py student.sr --loss 0.2 --corrupt 0.2 -n 4 --seed 1708 --trace. Find the line at time one: packet sequence one is LOST. The sender cannot directly observe a lost packet. At times twelve and thirteen, the receiver gets packets two and three and sends their individual ACKs. The absence of application deliveries for those messages shows that the receiver waits for the gap. At times twenty-two and twenty-three their timers stop. At forty-one, only timer tag one fires. The sender retransmits packet one. At fifty-one, that packet arrives and the receiver delivers messages one, two and three in order. The final result is OK, with five data transmissions. Now run python run.py student.gbn --loss 0.2 --corrupt 0.2 -n 4 --seed 1708 --trace. The same packet, sequence one, is lost. GBN discards packets two and three and repeats ACK zero. After the advancing ACK zero resets its oldest-packet timer, the timeout occurs at sixty. GBN retransmits one, two and three and finishes at seventy, with seven data transmissions. ACK two is subsequently lost, but cumulative ACK three clears the window at eighty. Corruption is enabled, but neither short run samples a corrupted packet. These traces explain recovery. The averaged experiments support the performance comparison. Return to the slides.
+
+Sources:
+output/demo/sr_trace.txt
+output/demo/gbn_trace.txt
+output/demo/selected_seed.txt
+student/gbn.py
+student/sr.py
+
+SLIDE 12
+Planned time: 35 seconds
+
+The experiments isolate the reliability mechanisms. Their units are simulated time, not measured milliseconds or real network bandwidth. The simulator does not impose a link serialization rate, so larger windows can keep increasing throughput beyond what a fixed-capacity physical link would allow. The protocols do not implement TCP congestion control, adaptive timeouts or sequence-number wraparound. The sweep averages are descriptive means over ten seeds. A seed makes a given run repeatable, but the protocols send different numbers of packets and therefore consume random choices differently. The two traces are explanatory examples rather than a matched causal experiment.
+
+Sources:
+rdtsim/core.py, _channel_send
+student/gbn.py
+student/sr.py
+README.md, trace guidance
+
+SLIDE 13
+Planned time: 20 seconds
+
+Both implementations pass all correctness checks and five hundred and twenty experimental runs. SR saves retransmissions at larger windows; GBN remains simpler and can compete with small windows or sparse traffic. Timeout balances recovery delay against retransmission cost. The application determines whether throughput, tail delay or deadline misses matter most. Thank you. I am ready for questions.
+
+Sources:
+output/validation/grade_gbn.txt
+output/validation/grade_sr.txt
+output/experiments/exp1_loss.csv
+output/experiments/exp2_window.csv
+output/experiments/exp3_workload.csv
+output/experiments/exp4_timeout.csv

@@ -1,0 +1,47 @@
+[     0.00] A  app -> A: message 0
+[     0.00]    chan  A->B Packet(seq=0, ack=0, len=16)  arrives@10.00
+[     0.00] A  timer start  tag=0 fires@40.00
+[     1.00] A  app -> A: message 1
+[     1.00]    chan  A->B Packet(seq=1, ack=0, len=16)  LOST
+[     1.00] A  timer start  tag=1 fires@41.00
+[     2.00] A  app -> A: message 2
+[     2.00]    chan  A->B Packet(seq=2, ack=0, len=16)  arrives@12.00
+[     2.00] A  timer start  tag=2 fires@42.00
+[     3.00] A  app -> A: message 3
+[     3.00]    chan  A->B Packet(seq=3, ack=0, len=16)  arrives@13.00
+[     3.00] A  timer start  tag=3 fires@43.00
+[    10.00] B  recv   Packet(seq=0, ack=0, len=16)
+[    10.00]    chan  B->A Packet(seq=0, ack=0, len=0)  arrives@20.00
+[    10.00] B  B -> app: b'MSG000000.......'
+[    12.00] B  recv   Packet(seq=2, ack=0, len=16)
+[    12.00]    chan  B->A Packet(seq=0, ack=2, len=0)  arrives@22.00
+[    13.00] B  recv   Packet(seq=3, ack=0, len=16)
+[    13.00]    chan  B->A Packet(seq=0, ack=3, len=0)  arrives@23.00
+[    20.00] A  recv   Packet(seq=0, ack=0, len=0)
+[    20.00] A  timer stop   tag=0
+[    22.00] A  recv   Packet(seq=0, ack=2, len=0)
+[    22.00] A  timer stop   tag=2
+[    23.00] A  recv   Packet(seq=0, ack=3, len=0)
+[    23.00] A  timer stop   tag=3
+[    41.00] A  timer FIRE   tag=1
+[    41.00]    chan  A->B Packet(seq=1, ack=0, len=16)  arrives@51.00
+[    41.00] A  timer start  tag=1 fires@81.00
+[    51.00] B  recv   Packet(seq=1, ack=0, len=16)
+[    51.00]    chan  B->A Packet(seq=0, ack=1, len=0)  arrives@61.00
+[    51.00] B  B -> app: b'MSG000001.......'
+[    51.00] B  B -> app: b'MSG000002.......'
+[    51.00] B  B -> app: b'MSG000003.......'
+[    51.00]    sim   all 4 messages delivered; draining until t=151.00
+[    61.00] A  recv   Packet(seq=0, ack=1, len=0)
+[    61.00] A  timer stop   tag=1
+
+result          : OK
+workload        : custom, 4/4 delivered
+completion time : 51.0
+throughput      : 0.0784 msgs / time unit
+packets sent    : A=5  B=4
+channel         : 1 lost, 0 corrupted
+overhead        : 1.25 data packets per message
+latency         : mean 39.2, p50 48.0, p95 49.0, max 50.0
+max backlog     : 4 messages
+events          : 15

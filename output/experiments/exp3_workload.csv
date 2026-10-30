@@ -1,0 +1,13 @@
+protocol,workload,throughput,overhead,p50_latency,p95_latency,late_percent,backlog,ok,runs
+example.stop_and_wait,bulk,0.0340,1.24,7325.1,13910.6,0.0,498,10,10
+example.stop_and_wait,streaming,0.0301,1.24,46.6,243.0,14.3,11,10,10
+example.stop_and_wait,gaming,0.0338,1.24,1512.3,2658.2,97.7,91,10,10
+example.stop_and_wait,chat,0.0005,1.24,10.0,50.0,0.0,1,10,10
+student.gbn,bulk,0.1216,1.94,2023.3,3922.9,0.0,493,10,10
+student.gbn,streaming,0.0303,1.39,10.0,50.0,0.0,4,10,10
+student.gbn,gaming,0.0411,1.44,10.0,85.7,11.1,10,10,10
+student.gbn,chat,0.0005,1.24,10.0,50.0,0.0,1,10,10
+student.sr,bulk,0.1474,1.24,1673.3,3178.7,0.0,494,10,10
+student.sr,streaming,0.0303,1.24,10.0,50.0,0.0,4,10,10
+student.sr,gaming,0.0411,1.24,10.0,50.5,2.5,8,10,10
+student.sr,chat,0.0005,1.24,10.0,50.0,0.0,1,10,10

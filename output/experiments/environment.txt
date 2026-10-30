@@ -1,0 +1,4 @@
+Python 3.14.7
+matplotlib 3.11.2
+500 messages per run; seeds 0 through 9.
+CSV values preserve the supplied evaluator's displayed rounding.

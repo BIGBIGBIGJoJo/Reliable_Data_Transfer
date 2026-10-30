@@ -1,0 +1,11 @@
+CLEAN PACKAGE VERIFICATION — 30 October 2026
+
+Fresh local venv installation succeeded (Python 3.14.3).
+GBN: all 15 grading runs passed. SR: all 15 grading runs passed.
+All 10 additional unit tests passed. Both demo traces matched exactly.
+All four experiment tables reproduced during review: 520/520 runs correct.
+Latest presentation retained unchanged: 13 slides, including Experiment 4.
+Report rebuilt with portable setup references: 6 pages.
+Setup instructions cover macOS/Linux and Windows; Windows not executed here.
+No shipped venv, caches, nested project, scratch assets or old archive.
+Protocol, simulator, evaluator and original assignment README unchanged.

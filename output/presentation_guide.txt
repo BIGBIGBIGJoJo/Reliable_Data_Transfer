@@ -1,0 +1,258 @@
+RELIABLE DATA TRANSFER: PRESENTATION AND LIVE-DEMO GUIDE
+Target length: 8-10 minutes
+
+Use output/reliable_data_transfer.pptx for the presentation. The deck contains
+speaking notes; output/speaker_notes.txt provides a separate copy. This guide
+covers setup, terminal demos, recovery, and likely questions. Practise the notes
+in your own words and use the trace timestamps as cues.
+
+INSTALL AND SET UP ON YOUR COMPUTER
+
+Follow START_HERE.txt in the project root to create a local virtual environment
+and install requirements.txt. Open a terminal in the folder containing run.py.
+No environment is shipped in this package.
+
+Activate the environment for the `python` commands below:
+  macOS / Linux: source .venv/bin/activate
+  Windows Command Prompt: .venv\Scripts\activate.bat
+  Windows PowerShell: .\.venv\Scripts\Activate.ps1
+
+Activation is optional. You can instead replace `python` with
+.venv/bin/python (macOS / Linux) or .venv\Scripts\python.exe (Windows).
+This also avoids PowerShell activation-policy issues.
+
+Check python --version and python -c "import matplotlib; print(matplotlib.__version__)".
+Use a second terminal for traces and activate its environment separately.
+Enlarge the terminal font. Open output/reliable_data_transfer.pptx and use
+presenter view; keep output/speaker_notes.txt available if needed. After setup,
+the grading and trace demos need no Internet connection.
+
+BEFORE THE AUDIENCE ARRIVES
+
+1. Open the deck, speaking notes, and both prepared terminal tabs.
+2. Confirm the working folder with pwd and confirm python --version.
+3. Rehearse the two grading commands and the two trace commands below.
+4. Find the saved fallback logs so they are ready if the live terminal fails.
+5. Check the projected font size and practise switching between slides and Terminal.
+6. Leave N=8 and TIMEOUT=40. Do not add --set options during these selected demos.
+7. Keep seed 1708 and four messages. A longer trace is harder to explain live.
+
+A PRACTICAL EIGHT-TO-TEN-MINUTE PACE
+
+The revised 13-slide deck plans 9 minutes 50 seconds, including both demos.
+Follow the time allocation in each slide's speaking notes. The fourth result
+slide compares timeout settings, so keep the earlier mechanism explanation
+brief and focus on one main finding per experiment.
+
+Practise the complete sequence once with window switching. During the trace
+demo, jump to the timestamps below instead of reading every timer-cancellation
+line aloud. Use the saved logs only if the live command cannot run.
+
+DEMO 1: BOTH IMPLEMENTATIONS PASS
+
+In the grading tab, run:
+
+python grade.py student.gbn
+python grade.py student.sr
+
+After each command, point to ALL SCENARIOS PASSED. Explain that each grade
+command runs five channel types with three seeds each: 15 runs per protocol,
+30 runs in total. The scenarios cover a perfect channel, loss, corruption,
+both together, and heavier loss. The simulator checks that every message is
+delivered exactly once and in order.
+
+Point to overhead: it counts data packets sent per message, so 1.00 means no
+data retransmissions. In these grading runs, the heavy-loss averages are 7.11
+for GBN and 3.38 for SR. Both deliver correctly, but GBN sends more data packets.
+These are the grading results; the experiment plots use different workloads
+and sample counts.
+
+The separate deterministic test suite is available if asked:
+
+python -m unittest discover -s tests -v
+
+It has 10 test methods covering recovery behavior and edge cases. It is not
+necessary to run this suite during the timed presentation. Together with the
+30 grading runs, all 520 experiment runs also completed correctly. Experiment 4
+adds 140 runs: two protocols, seven timeout settings and ten seeds per setting.
+
+DEMO 2: ONE MISSING PACKET, TWO RECOVERY STRATEGIES
+
+Start with Selective Repeat in the trace tab:
+
+python run.py student.sr --loss 0.2 --corrupt 0.2 -n 4 --seed 1708 --trace
+
+Read A as the sender, B as the receiver, and chan as the simulated channel.
+Numbers in brackets are simulated time, not seconds spent running the command.
+
+SR cues:
+  t=1:  data packet 1 is marked LOST. Its timer is tagged 1 and expires at 41.
+  t=12: packet 2 arrives and receives ACK 2, but there is no application delivery.
+  t=13: packet 3 arrives and receives ACK 3. It also waits in the receiver buffer.
+  t=22 and 23: ACKs 2 and 3 cancel their individual timers.
+  t=41: only timer 1 fires; only data packet 1 is resent.
+  t=51: packet 1 arrives. Messages 1, 2, and 3 are delivered in order at this
+        same time because the gap has been filled.
+  t=61: ACK 1 reaches the sender and cancels its timer.
+
+Point to the final summary: OK, 4/4 delivered, completion time 51.0, five data
+packets sent, overhead 1.25. Three messages waiting behind a missing earlier
+message also illustrate the latency cost of requiring in-order delivery.
+
+Then run Go-Back-N:
+
+python run.py student.gbn --loss 0.2 --corrupt 0.2 -n 4 --seed 1708 --trace
+
+GBN cues:
+  t=1:  data packet 1 is lost, as in the SR trace.
+  t=12 and 13: packets 2 and 3 arrive out of order. GBN discards them and sends
+        ACK 0 again: the last contiguous message received is still message 0.
+  t=20: ACK 0 advances the sender's base to 1 and restarts its single timer.
+        With TIMEOUT=40, that timer now expires at 60.
+  t=22 and 23: duplicate ACK 0 arrives; it does not advance the window.
+  t=60: the timer fires. Packets 1, 2, and 3 are all resent.
+  t=70: messages 1, 2, and 3 arrive and are delivered in order.
+        ACK 2 is lost, but ACK 3 remains on its way to the sender.
+  t=80: ACK 3 cumulatively acknowledges through packet 3, covering the lost
+        ACK 2. The sender stops the timer without another data retransmission.
+
+Point to OK, 4/4 delivered, completion time 70.0, seven data packets sent, and
+overhead 1.75. The main difference is visible directly: SR keeps packets 2 and
+3 and resends only 1; GBN discards those early packets and later resends all
+three outstanding packets.
+
+Both commands ENABLE a 20% loss probability and a 20% corruption probability.
+This selected seed happens to sample zero corrupted packets in both traces.
+Say that the live example demonstrates loss recovery. Do not describe any
+line as corrupted: corruption recovery is covered by the grading scenarios
+and deterministic tests. Random choices also depend on each protocol's sends;
+the same seed does not promise identical errors after their behavior diverges.
+
+Completion time is frozen when the last message is delivered. The trace then
+continues through a drain period to catch duplicate deliveries and finish ACK
+handling. This is why the SR summary says 51 even though ACK 1 arrives at 61,
+and the GBN summary says 70 even though ACKs arrive at 80.
+
+IF A LIVE DEMO FAILS
+
+Spend no more than about 20 seconds on a simple setup correction, then use the
+saved logs. Say: "This is the saved output from my rehearsal of the same
+command. I will use it to explain the behavior." Do not call saved output live.
+
+Grading fallbacks, from the project root:
+
+cat output/validation/grade_gbn.txt
+cat output/validation/grade_sr.txt
+
+Trace fallbacks:
+
+less output/demo/sr_trace.txt
+less output/demo/gbn_trace.txt
+
+In less, press g for the beginning, G for the end, and q to quit. Type /LOST
+then Enter to find a loss, or /timer FIRE then Enter to find a timeout. Press n
+to find the next match. If preferred, open the same text files in a text editor
+before presenting and scroll to the timestamps in this guide.
+
+Rehearsal evidence is saved in output/validation/demo_rehearsal.txt. Both demo
+commands were rerun during verification and matched the saved traces exactly.
+Rehearse again on the computer used for the presentation.
+
+Common setup corrections:
+
+  "python: command not found": from the project root, run
+  source .venv/bin/activate
+  then python --version. You can also run .venv/bin/python in place of python.
+  On a new machine without Python, install Python 3.8 or newer before rehearsing.
+
+  "can't open file run.py" or "No module named rdtsim": open a terminal in the
+  extracted project folder containing run.py, then try again.
+
+  "No module named matplotlib" when plotting: with the environment activated,
+  run python -m pip install -r requirements.txt. Existing plots and the two
+  live demos do not require regenerating any figures during the presentation.
+
+SIX LIKELY QUESTIONS
+
+1. How do you know the protocols deliver correctly?
+
+The simulator compares delivered messages with the application sequence and
+detects duplicates, missing messages, corrupted content, and out-of-order
+delivery. Both protocols pass 15 grading runs each, 10 additional test methods,
+and 520 experiment runs. The tests include deliberate packet and ACK loss,
+stale/corrupt ACKs, reordering, zero delay, and different window sizes. These
+checks provide evidence for the tested cases, rather than an exhaustive proof
+of every possible channel history.
+
+2. Is Selective Repeat always better?
+
+No. At loss 0.1 and N=2, measured bulk throughput is 0.0645 for GBN versus
+0.0574 for SR; at N=4 it is 0.0964 versus 0.0941. A later cumulative ACK can
+cover an earlier lost GBN ACK, whereas SR must recover that individual ACK
+before its left window edge advances. At N=32, SR reaches 0.4210 versus GBN's
+0.1600, with overhead 1.23 versus 4.34. SR's selective retransmission becomes
+more valuable as the window grows. The sparse chat workload produces the same
+reported p95 latency, 50.0, and 0.0% late deliveries for all three protocols.
+
+3. How do the results compare with theory, and what are the limits?
+
+With one-way delay 10, RTT is 20. Stop-and-wait's steady-state rate is about
+1/20=0.05 messages per time unit. With N=8, the pipelined approximation is
+8/20=0.4. The perfect-channel measurements are 0.0501 and 0.3999. Small
+differences follow from the finite 500-message run and the last-delivery
+completion boundary. The simulator has no link serialization or finite link
+bandwidth, so these values are messages per simulated time unit, not a claim
+about a real network's Mbps. GBN still improves across N=2 to 32 in these
+results, but its gains diminish as retransmissions grow; it does not form a
+perfectly flat plateau.
+
+4. Why do the two demo timeouts happen at different times, and what if an ACK
+is lost instead of data?
+
+SR starts a timer for packet 1 when it sends that packet at t=1, so it fires
+at 41. GBN has one timer for its oldest outstanding packet. ACK 0 arrives at
+20, changes that oldest packet to 1, and restarts the timer to expire at 60.
+TIMEOUT=40 is above the experiment RTT of 20. A shorter timeout can cause
+unnecessary retransmissions; a much longer timeout makes loss recovery slower.
+For a lost SR ACK, the sender retransmits that packet and the receiver re-ACKs
+it without delivering it again. For GBN, a later cumulative ACK can cover the
+missing ACK, as ACK 3 covers lost ACK 2 in the demo. Corrupted ACKs are ignored;
+damaged data is discarded. GBN also sends its last valid cumulative ACK when
+damaged data arrives, whereas SR sends no ACK for that damaged packet.
+
+5. Which metric matters most for each workload?
+
+Bulk transfer favors throughput and retransmission overhead. Streaming and
+gaming care about tail latency and late deliveries. At loss 0.1, streaming
+p95 latency is 243.0 for stop-and-wait and 50.0 for both pipelined protocols;
+late delivery is 14.3% versus 0.0% to one decimal place. Gaming p95 is 2658.2,
+85.7, and 50.5 for stop-and-wait, GBN, and SR respectively, with late shares
+97.7%, 11.1%, and 2.5%. Chat is application-limited: long idle gaps make all
+three look similar, so extra pipeline capacity gives little benefit. A
+reported 0.0% is rounded, and it should not be called a guarantee that no
+message can ever miss its deadline.
+
+6. What did Experiment 4 show about choosing TIMEOUT?
+
+The timeout sweep holds RTT at 20, N at 8 and loss at 10%. With 500 messages
+and seeds 0-9, TIMEOUT=15 gives the highest measured throughput: 0.2711 for
+GBN and 0.2584 for SR. It also raises overhead to 2.57 and 2.23 transmissions
+per message, because valid ACKs may still be travelling when timers expire.
+The simulator does not charge a link-serialization or congestion penalty for
+these extra transmissions, which helps explain the high measured throughput.
+
+TIMEOUT=20 also has high overhead. When a timer and returning ACK have exactly
+the same event time, the timer was often queued earlier and may execute first.
+TIMEOUT=25 is the smallest tested value strictly above RTT. It gives rates
+0.1541 for GBN and 0.2010 for SR, with lower overhead of 1.94 and 1.24. From
+25 to 80, the displayed overhead stays constant while recovery and p95 latency
+become slower. So 25 is a useful lower-overhead choice among these tested
+values, while 15 wins on throughput alone. This is not a universal optimum
+for real networks. The shipped defaults remain TIMEOUT=40 for both protocols.
+
+To reproduce only Experiment 4, from the project root with .venv active:
+
+python scripts/run_experiments.py --only exp4_timeout
+
+The original plot, complete numeric table and CSV are in
+output/experiments/exp4_timeout.png, exp4_timeout.txt and exp4_timeout.csv.

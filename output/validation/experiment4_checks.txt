@@ -1,0 +1,27 @@
+EXPERIMENT 4 VALIDATION
+
+Question: How does TIMEOUT relative to RTT affect GBN and SR?
+Protocols: student.gbn and student.sr. Defaults unchanged (N=8, TIMEOUT=40).
+Workload: bulk, 500 messages, interval=0.1, message size=1000.
+Channel: delay=10 each way, RTT=20, loss=0.1, corruption=0, jitter=0.
+Varied TIMEOUT: 15, 20, 25, 30, 40, 60, 80. Seeds: 0-9.
+Outcome: 14 configurations, 140/140 correct deliveries.
+Combined Experiments 1-4: 52 configurations, 520/520 correct.
+
+Independent review confirmed:
+- TIMEOUT=15 is the fastest tested value for both protocols.
+- TIMEOUT=25 is fastest among tested values strictly above RTT.
+- At equal event times, insertion order can process a timer before its ACK.
+- GBN timer resets and floating-point times mean not every ACK ties.
+- No serialization/congestion model penalizes the additional packet traffic.
+- TIMEOUT=40 rows match the original loss=0.1 experiment exactly.
+- Experiments 1-3 outputs and protocol/simulator source are unchanged.
+
+Reproduce only this experiment:
+python scripts/run_experiments.py --only exp4_timeout
+
+Evidence hashes:
+exp4_timeout.csv  74d77f9e1d19d33ddda7133c626a7128656ea1e097160e70a9d4fc588ea26faf
+exp4_timeout.txt  6b9b71bc6d3535fba6cb8bdc95542f3348aea5379461ee0eccc81aabea3e17e6
+exp4_timeout.png  f7f93fa34e7d9d357cd633da236499ff520dbc68baf680bb2137829b0b78b53d
+exp4_plan.txt  40e7c4d0f0f43453c5b9cf69fc43809676ec70a30cfc31751cf78ade6e374345

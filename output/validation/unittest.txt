@@ -1,0 +1,15 @@
+test_sr_buffers_only_its_window_and_delivers_each_message_once (test_protocols.ReceiverWindowTests.test_sr_buffers_only_its_window_and_delivers_each_message_once) ... ok
+test_corrupt_unsent_repeated_and_stale_acks_do_not_change_sends (test_protocols.RecoveryTests.test_corrupt_unsent_repeated_and_stale_acks_do_not_change_sends) ... ok
+test_empty_workload_sends_nothing (test_protocols.RecoveryTests.test_empty_workload_sends_nothing) ... ok
+test_gbn_later_cumulative_ack_covers_a_lost_ack (test_protocols.RecoveryTests.test_gbn_later_cumulative_ack_covers_a_lost_ack) ... ok
+test_gbn_lost_data_retransmits_whole_outstanding_window (test_protocols.RecoveryTests.test_gbn_lost_data_retransmits_whole_outstanding_window) ... ok
+test_single_message_recovers_lost_ack_without_duplicate_delivery (test_protocols.RecoveryTests.test_single_message_recovers_lost_ack_without_duplicate_delivery) ... ok
+test_small_and_large_windows_survive_reordering_and_short_timeout (test_protocols.RecoveryTests.test_small_and_large_windows_survive_reordering_and_short_timeout) ... ok
+test_sr_lost_ack_retransmits_without_redelivery_and_holds_window (test_protocols.RecoveryTests.test_sr_lost_ack_retransmits_without_redelivery_and_holds_window) ... ok
+test_sr_lost_data_retransmits_only_missing_packet (test_protocols.RecoveryTests.test_sr_lost_data_retransmits_only_missing_packet) ... ok
+test_zero_delay_burst_delivers_every_message (test_protocols.RecoveryTests.test_zero_delay_burst_delivers_every_message) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.029s
+
+OK

@@ -1,0 +1,311 @@
+"""Build the project report from the saved evaluator tables.
+
+Authoring dependencies: matplotlib and reportlab. The simulation only needs
+matplotlib when generating plots; this script is optional report tooling.
+"""
+import csv
+from pathlib import Path
+
+import matplotlib
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+import numpy as np
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+from reportlab.platypus import (
+    SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Image, PageBreak,
+)
+
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "output"
+FIG = OUT / "report_figures"
+NAMES = {"example.stop_and_wait": "Stop-and-wait", "student.gbn": "GBN", "student.sr": "SR"}
+PALETTE = {"example.stop_and_wait": "#64748b", "student.gbn": "#c76a30", "student.sr": "#087f8c"}
+NAVY = colors.HexColor("#163047")
+TEAL = colors.HexColor("#087f8c")
+
+
+def read(name):
+    with (OUT / "experiments" / (name + ".csv")).open() as file:
+        return list(csv.DictReader(file))
+
+
+def plot_sweep(rows, axis, name):
+    fig, axes = plt.subplots(1, 2, figsize=(9.2, 2.65), layout="constrained")
+    for protocol, label in NAMES.items():
+        selected = [r for r in rows if r["protocol"] == protocol]
+        if not selected:
+            continue
+        for ax, metric, ylabel in zip(axes, ["throughput", "overhead"],
+                                     ["Messages / time unit", "Transmissions / message"]):
+            if selected[0][axis] == "any":
+                ax.axhline(float(selected[0][metric]), color=PALETTE[protocol],
+                           linestyle="--", label=label + " (N=1)")
+            else:
+                ax.plot([float(r[axis]) for r in selected], [float(r[metric]) for r in selected],
+                        marker="o", markersize=4, linewidth=1.8, color=PALETTE[protocol], label=label)
+            ax.set_xlabel({"loss": "Loss probability", "window": "Window size N",
+                           "timeout": "Timeout (simulated time units)"}[axis])
+            ax.set_ylabel(ylabel)
+            ax.grid(alpha=.18)
+            ax.spines[["top", "right"]].set_visible(False)
+    if axis == "timeout":
+        for ax in axes:
+            ax.axvline(20, color="#526779", linestyle=":", linewidth=1)
+        axes[0].text(21, .96, "RTT = 20", transform=axes[0].get_xaxis_transform(),
+                     fontsize=8, va="top", color="#526779")
+    axes[0].legend(fontsize=8, frameon=False)
+    fig.savefig(FIG / (name + ".png"), dpi=220)
+    plt.close(fig)
+
+
+def plot_workloads(rows):
+    workloads = ["bulk", "streaming", "gaming", "chat"]
+    fig, axes = plt.subplots(1, 2, figsize=(9.2, 2.7), layout="constrained")
+    for i, (protocol, label) in enumerate(NAMES.items()):
+        selected = {r["workload"]: r for r in rows if r["protocol"] == protocol}
+        axes[0].bar(np.arange(4) + (i - 1) * .23,
+                    [float(selected[w]["p95_latency"]) for w in workloads],
+                    width=.23, color=PALETTE[protocol], label=label)
+        axes[1].bar(np.arange(3) + (i - 1) * .23,
+                    [float(selected[w]["late_percent"]) for w in workloads[1:]],
+                    width=.23, color=PALETTE[protocol])
+    axes[0].set_xticks(range(4), workloads)
+    axes[0].set_yscale("log")
+    axes[0].set_ylabel("p95 latency (log scale)")
+    axes[0].legend(fontsize=8, frameon=False)
+    axes[1].set_xticks(range(3), workloads[1:])
+    axes[1].set_ylabel("Late deliveries (%)")
+    axes[1].set_ylim(0, 105)
+    for ax in axes:
+        ax.grid(axis="y", alpha=.18)
+        ax.set_axisbelow(True)
+        ax.spines[["top", "right"]].set_visible(False)
+    fig.savefig(FIG / "exp3_workload.png", dpi=220)
+    plt.close(fig)
+
+
+styles = getSampleStyleSheet()
+styles.add(ParagraphStyle(name="TitleRDT", fontName="Helvetica-Bold", fontSize=27,
+                          leading=30, textColor=NAVY, spaceAfter=15))
+styles.add(ParagraphStyle(name="SectionRDT", fontName="Helvetica-Bold", fontSize=18,
+                          leading=22, textColor=NAVY, spaceAfter=9))
+styles.add(ParagraphStyle(name="BodyRDT", fontName="Helvetica", fontSize=9.7,
+                          leading=14, textColor=NAVY, spaceAfter=8))
+styles.add(ParagraphStyle(name="CompactRDT", fontName="Helvetica", fontSize=9.2,
+                          leading=12.5, textColor=NAVY, spaceAfter=6))
+styles.add(ParagraphStyle(name="SmallRDT", fontName="Helvetica", fontSize=8,
+                          leading=11, textColor=colors.HexColor("#526779"), spaceAfter=7))
+styles.add(ParagraphStyle(name="CodeRDT", fontName="Courier", fontSize=8,
+                          leading=11, textColor=NAVY, spaceAfter=7))
+styles.add(ParagraphStyle(name="CellRDT", fontName="Helvetica", fontSize=8.5,
+                          leading=12, textColor=NAVY))
+
+
+def p(text, style="BodyRDT"):
+    return Paragraph(text, styles[style])
+
+
+def table(headers, rows, widths=None, size=8, padding=5):
+    result = Table([headers] + rows, colWidths=widths, repeatRows=1, hAlign="LEFT")
+    result.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), NAVY),
+        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("FONTNAME", (0, 0), (-1, 0), "Helvetica-Bold"),
+        ("FONTNAME", (0, 1), (-1, -1), "Helvetica"),
+        ("FONTSIZE", (0, 0), (-1, -1), size),
+        ("LEADING", (0, 0), (-1, -1), size + 3),
+        ("TOPPADDING", (0, 0), (-1, -1), padding),
+        ("BOTTOMPADDING", (0, 0), (-1, -1), padding),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.HexColor("#f0f5f7"), colors.white]),
+        ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ("LINEBELOW", (0, -1), (-1, -1), .5, colors.HexColor("#d0dde5")),
+    ]))
+    return result
+
+
+def numeric_table(rows, axis, compact=False):
+    data = []
+    for r in rows:
+        parameter = r[axis] if r[axis] != "any" else "fixed N=1"
+        late = r["late_percent"] if axis == "workload" and r[axis] != "bulk" else "N/A"
+        data.append([NAMES[r["protocol"]], parameter, r["throughput"], r["overhead"],
+                     r["p50_latency"], r["p95_latency"], late, r["backlog"]])
+    return table(["Protocol", axis.title(), "Rate", "Overhead", "p50", "p95", "Late %", "Backlog"],
+                 data, [85, 61, 52, 54, 51, 56, 45, 47], 7.5,
+                 padding=3.5 if compact else 5)
+
+
+def footer(canvas, doc):
+    canvas.saveState()
+    width, height = A4
+    canvas.setStrokeColor(TEAL)
+    canvas.setLineWidth(1.3)
+    canvas.line(42, height - 31, width - 42, height - 31)
+    canvas.setFont("Helvetica", 8)
+    canvas.setFillColor(colors.HexColor("#526779"))
+    canvas.drawString(42, 25, "COMP4322  /  Reliable Data Transfer  /  28 October 2026")
+    canvas.drawRightString(width - 42, 25, str(doc.page))
+    canvas.restoreState()
+
+
+def main():
+    FIG.mkdir(parents=True, exist_ok=True)
+    loss, window, workload, timeout = [read(n) for n in
+                                     ["exp1_loss", "exp2_window", "exp3_workload", "exp4_timeout"]]
+    plt.rcParams.update({"font.size": 10, "font.family": "DejaVu Sans"})
+    plot_sweep(loss, "loss", "exp1_loss")
+    plot_sweep(window, "window", "exp2_window")
+    plot_workloads(workload)
+    plot_sweep(timeout, "timeout", "exp4_timeout")
+    story = [p("Reliable Data Transfer", "TitleRDT"),
+             p("Go-Back-N and Selective Repeat<br/>Implementation and Experiments 1-4", "SectionRDT"),
+             p("Executive summary", "SectionRDT"),
+             p("Both protocols deliver every message exactly once and in order across the supplied grading scenarios. "
+               "Go-Back-N uses cumulative acknowledgments and one timer. Selective Repeat stores early packets and "
+               "retransmits individual unacknowledged packets. All 520 experiment runs deliver correctly. "
+               "In the bulk loss sweep, Selective Repeat uses less retransmission overhead than Go-Back-N. "
+               "Larger windows also favor Selective Repeat. With gaming "
+               "traffic, late deliveries fall from 11.1% under Go-Back-N to 2.5% under Selective Repeat. "
+               "The timeout sweep shows a tradeoff between speed and retransmission cost. "
+               "These results describe this simulator and its workloads, rather than a real bandwidth-limited link."),
+             p("Criteria and implementation", "SectionRDT")]
+    story.append(table(["Requirement", "Completed evidence"], [
+        [p("Go-Back-N", "CellRDT"), p("student/gbn.py: cumulative ACKs, one timer for the oldest outstanding packet, and retransmission of all outstanding packets on timeout.", "CellRDT")],
+        [p("Selective Repeat", "CellRDT"), p("student/sr.py: individual ACKs, per-packet timers, bounded receiver buffering, and ordered delivery after a gap closes.", "CellRDT")],
+        [p("Correctness", "CellRDT"), p("Both supplied graders pass 15/15 runs. Ten regression tests cover loss, corruption, duplicate ACKs, sequence-window gaps, reordering and boundary workloads.", "CellRDT")],
+        [p("Experiments", "CellRDT"), p("Required Experiments 1-3 and optional Experiment 4 each include plots, numeric tables and explanations. The timeout sweep adds 140 runs; all 520 experiment runs deliver correctly.", "CellRDT")],
+        [p("Presentation and demos", "CellRDT"), p("PowerPoint with speaker notes, both live grading commands, and a rehearsed loss-recovery trace using seed 1708.", "CellRDT")],
+    ], [113, 398]))
+    story += [Spacer(1, 13), p("Method", "SectionRDT"),
+              p("Every experiment uses 500 messages and seeds 0-9. The one-way delay is 10 time units, "
+                "so RTT is 20. TIMEOUT is 40 except in Experiment 4; jitter and corruption are 0. N is 8 except in the window "
+                "sweep. Loss applies to data and ACKs in both directions. Workload intervals, message sizes "
+                "and deadlines retain the supplied presets. The evaluator and simulator remain unchanged."),
+              p("All figures and tables come from the recorded evaluator output. Tables retain its rounding. "
+                "Rate means messages per simulated time unit. Overhead counts data transmissions per message. "
+                "p50 and p95 are means of the per-run percentiles, in simulated time units. Every table row is 10/10 correct. "
+                "N/A means the workload has no deadline.", "SmallRDT"), PageBreak()]
+
+    story += [p("1. Loss increases retransmission cost", "SectionRDT"),
+              p("Bulk workload, N=8. Loss probability varies from 0 to 0.30. Both pipelines use the same settings.", "SmallRDT"),
+              Image(str(FIG / "exp1_loss.png"), width=511, height=147),
+              p("Figure 1. Throughput and data-transmission overhead across loss rates.", "SmallRDT"),
+              numeric_table(loss, "loss"), Spacer(1, 10),
+              p("On the perfect channel, the measured rates are 0.0501 for stop-and-wait and 0.3999 for both "
+                "pipelines. They closely match 1/RTT = 0.05 and N/RTT = 0.4. Finite-run effects explain the "
+                "small differences: statistics stop at the final delivery, before its ACK returns, and the final window may be partly full."),
+              p("All three rates fall as loss rises. At 30% loss, SR reaches 0.0599 messages/time unit versus "
+                "0.0414 for GBN, about 45% higher. GBN's overhead rises to 4.50 transmissions/message, compared "
+                "with 2.06 for SR. GBN discards packets after a gap and retransmits the outstanding window. SR "
+                "keeps those packets and retransmits only packets whose individual ACKs are missing."),
+              p("Stop-and-wait and SR show similar per-message transmission counts, but SR overlaps multiple "
+                "packets in flight. Both data loss and ACK loss can trigger retransmission. Bulk latency includes "
+                "the substantial application queue that accumulates while 500 messages arrive every 0.1 time unit."), PageBreak()]
+
+    story += [p("2. Larger windows help SR more", "SectionRDT"),
+              p("Bulk workload with 10% loss. N varies over 2, 4, 8, 16 and 32. Stop-and-wait is a fixed N=1 baseline.", "SmallRDT"),
+              Image(str(FIG / "exp2_window.png"), width=511, height=147),
+              p("Figure 2. Throughput gains and retransmission overhead as the window grows.", "SmallRDT"),
+              numeric_table(window, "window"), Spacer(1, 12),
+              p("GBN throughput still increases across the measured range, but its gains diminish: it rises "
+                "from 0.0645 at N=2 to 0.1600 at N=32. Meanwhile, overhead increases from 1.23 to 4.34. "
+                "A larger window keeps more packets in flight, but also increases the number discarded or resent after a gap."),
+              p("SR grows from 0.0574 to 0.4210 messages/time unit while overhead stays near 1.23-1.24. "
+                "At N=32 it achieves about 2.63 times GBN's rate. Individual ACKs and receiver buffering "
+                "allow most successfully received packets to avoid retransmission."),
+              p("GBN is slightly faster at N=2 and N=4 in these runs. A later cumulative ACK can cover an "
+                "earlier lost ACK. SR may have to wait for that packet's individual ACK and timeout before "
+                "advancing its base. This is a useful reminder that SR does not win every configuration. "
+                "The measurements show diminishing gains for GBN, rather than a completely flat plateau."), PageBreak()]
+
+    story += [p("3. Workload changes the useful metric", "SectionRDT"),
+              p("10% loss and N=8. Bulk, streaming, gaming and chat retain their original timing and deadlines.", "SmallRDT"),
+              Image(str(FIG / "exp3_workload.png"), width=511, height=150),
+              p("Figure 3. Latency uses a logarithmic scale. Bulk has no deadline and is excluded from the late-delivery chart.", "SmallRDT"),
+              numeric_table(workload, "workload"), Spacer(1, 10),
+              p("<b>Bulk:</b> throughput matters most because there is always data to send. SR reaches 0.1474, "
+                "GBN 0.1216, and stop-and-wait 0.0340. Sender queuing makes the latency much greater than RTT."),
+              p("<b>Streaming:</b> the interval is 33 and the deadline is 150. Both pipelines have a p95 of "
+                "50 and 0.0% late deliveries after rounding. Stop-and-wait has a p95 of 243 and 14.3% late. "
+                "Deadline misses and tail latency matter more than a larger nominal sending window."),
+              p("<b>Gaming:</b> random arrivals average 25 and the deadline is 60. Late deliveries are 97.7% "
+                "for stop-and-wait, 11.1% for GBN and 2.5% for SR. SR's p95 is 50.5 versus GBN's 85.7. "
+                "Pipelining prevents a single outstanding packet from blocking all new sends, while SR limits recovery work."),
+              p("<b>Chat:</b> messages are 400 apart within bursts, with mean idle gaps of 5000 and a deadline "
+                "of 1000. All protocols have p95 50 and 0.0% late after rounding. Arrivals are sparse enough "
+                "that the extra window rarely helps. Responsiveness and reliable delivery matter most."), PageBreak()]
+
+    story += [p("4. Timeout trades speed for overhead", "SectionRDT"),
+              p("GBN and SR only. Bulk workload, N=8, loss=0.1, RTT=20, no jitter or corruption. "
+                "Seven TIMEOUT values; 500 messages and ten seeds each (140 runs).", "SmallRDT"),
+              p("<b>Question:</b> How does TIMEOUT relative to RTT affect throughput, overhead and p95 latency? "
+                "<b>Before running:</b> below-RTT timeouts should resend prematurely; just above RTT should "
+                "balance prompt recovery and fewer wasted sends; longer timeouts should slow recovery.", "CompactRDT"),
+              Image(str(FIG / "exp4_timeout.png"), width=511, height=147),
+              p("Figure 4. The dotted line marks RTT=20. All rows are 10/10 correct; bulk has no deadline.", "SmallRDT"),
+              numeric_table(timeout, "timeout", compact=True), Spacer(1, 8),
+              p("<b>Result:</b> TIMEOUT=15 gives the highest tested rates: GBN 0.2711 and SR 0.2584, "
+                "but overhead reaches 2.57 and 2.23. TIMEOUT=25 is the fastest tested value above RTT, "
+                "with lower overhead of 1.94 and 1.24. Thus just above RTT offers an efficiency tradeoff, "
+                "rather than the maximum measured throughput.", "CompactRDT"),
+              p("At TIMEOUT=20, a timer queued at send time can fire before an ACK event queued later "
+                "for that same time. At 25 and above, overhead stays stable while longer timeouts lower "
+                "throughput and raise p95 latency. The lack of link serialization and congestion penalties "
+                "lets aggressive retransmission improve throughput here. These tested settings do not "
+                "establish a universal network optimum.", "CompactRDT"), PageBreak()]
+
+    story += [p("Interpretation and reproducibility", "SectionRDT"),
+              p("What the comparison establishes", "SectionRDT"),
+              p("GBN is simpler at the receiver and can absorb some ACK losses through cumulative ACKs. "
+                "SR needs receiver buffering and per-packet timer state, but avoids repeatedly sending packets "
+                "the receiver already holds. With the default TIMEOUT=40, the required experiments favor SR "
+                "for sustained traffic, larger windows and stricter latency targets. Sparse chat traffic "
+                "shows little difference. Experiment 4 shows that aggressive timeouts trade extra "
+                "transmissions for faster simulated transfer."),
+              p("Limits of the model", "SectionRDT"),
+              p("The channel models propagation delay, loss, corruption and optional jitter. It does not "
+                "serialize packets onto a finite-rate link, model router congestion, or charge bandwidth for "
+                "larger packets. Consequently, these rates are simulator results, not Mbps measurements or "
+                "predictions of an Internet connection. Increasing N here has no physical-link capacity ceiling."),
+              p("A shared seed reproduces the application arrivals. Different protocol behavior consumes "
+                "different channel random draws, so the protocols do not receive identical packet-by-packet "
+                "loss histories. These tables average ten runs and do not report confidence intervals. "
+                "Small differences should therefore be interpreted cautiously."),
+              p("The simulator freezes rate and overhead when the final message is delivered. It continues "
+                "a drain period to catch duplicate deliveries, but later retransmissions do not increase the "
+                "reported overhead. ACK transmissions are excluded from overhead. Backlog includes every "
+                "generated but undelivered message, including in-flight and receiver-buffered messages."),
+              p("Reproduce the results", "SectionRDT"),
+              p("Follow START_HERE.txt to create a local virtual environment and install requirements.txt. From the project folder, activate it for your operating system. These commands run "
+                "the checks and regenerate all four original evaluator plots, tables and CSV files."),
+              p("python grade.py student.gbn<br/>python grade.py student.sr<br/>"
+                "python -m unittest discover -s tests -v<br/>python scripts/run_experiments.py", "CodeRDT"),
+              p("The four expanded evaluator commands are recorded in output/experiments/commands.txt. "
+                "Each sweep has matching .png, .txt and .csv files. Python 3.8 or newer is required. "
+                "START_HERE.txt provides macOS, Linux and Windows setup commands. Recorded run versions "
+                "are retained in output/experiments/environment.txt; no environment is bundled."),
+              p("Live demonstration", "SectionRDT"),
+              p("The PowerPoint and presentation_guide.txt include a timed presentation and both demos. "
+                "With loss=0.2, corruption=0.2, four messages and seed 1708, both protocols lose packet 1. "
+                "SR resends only packet 1 at t=41 and delivers the buffered sequence at t=51. GBN resends "
+                "packets 1-3 at t=60 and completes delivery at t=70. No corrupted packet is sampled in "
+                "these short traces, although corruption is enabled. This example illustrates the mechanism, "
+                "while the multi-seed experiments support the performance comparison."),
+              p("Sources", "SectionRDT"),
+              p("Project README.md, Steps 1-6, including optional Experiment 4; supplied rdtsim/core.py, rdtsim/cli.py, grade.py, evaluate.py "
+                "and example/stop_and_wait.py. Course background: Week 4 Ch3-TransportLayer.pdf and Week 5 "
+                "Chapter_3_v8.2.pdf, especially reliable transfer and sliding windows. Primary evidence: "
+                "output/validation/, output/experiments/ and output/demo/. The timeout question and "
+                "pre-run expectation are in output/experiments/exp4_plan.txt. All reported measurements come "
+                "from the completed local runs.", "SmallRDT")]
+    doc = SimpleDocTemplate(str(OUT / "reliable_data_transfer_report.pdf"), pagesize=A4,
+                            rightMargin=42, leftMargin=42, topMargin=46, bottomMargin=44,
+                            title="Reliable Data Transfer - Experiments 1-4", author="COMP4322 project")
+    doc.build(story, onFirstPage=footer, onLaterPages=footer)
+    print(OUT / "reliable_data_transfer_report.pdf")
+
+
+if __name__ == "__main__":
+    main()

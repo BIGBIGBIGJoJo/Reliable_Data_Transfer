@@ -1,0 +1,7 @@
+python evaluate.py example.stop_and_wait student.gbn student.sr --workload bulk --loss-sweep 0 0.05 0.1 0.2 0.3 -n 500 --seeds 10 --plot --out output/experiments/exp1_loss.png
+
+python evaluate.py example.stop_and_wait student.gbn student.sr --workload bulk --sweep-window 2 4 8 16 32 --loss 0.1 -n 500 --seeds 10 --plot --out output/experiments/exp2_window.png
+
+python evaluate.py example.stop_and_wait student.gbn student.sr --workload-sweep bulk streaming gaming chat --loss 0.1 -n 500 --seeds 10 --plot --out output/experiments/exp3_workload.png
+
+python evaluate.py student.gbn student.sr --workload bulk --sweep-set TIMEOUT 15 20 25 30 40 60 80 --loss 0.1 -n 500 --seeds 10 --plot --out output/experiments/exp4_timeout.png

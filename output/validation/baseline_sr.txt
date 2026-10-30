@@ -1,0 +1,21 @@
+grading student.sr: workload 'custom' (100 messages, constant arrivals), 3 seeds per scenario
+
+scenario                      result  overhead  throughput   p95 lat   notes
+------------------------------------------------------------------------------
+perfect channel                 FAIL       nan         nan       nan   seed 0: NotImplementedError: 
+                                                                       seed 1: NotImplementedError: 
+                                                                       seed 2: NotImplementedError: 
+loss 10%                        FAIL       nan         nan       nan   seed 0: NotImplementedError: 
+                                                                       seed 1: NotImplementedError: 
+                                                                       seed 2: NotImplementedError: 
+corruption 10%                  FAIL       nan         nan       nan   seed 0: NotImplementedError: 
+                                                                       seed 1: NotImplementedError: 
+                                                                       seed 2: NotImplementedError: 
+loss 20% + corrupt 20%          FAIL       nan         nan       nan   seed 0: NotImplementedError: 
+                                                                       seed 1: NotImplementedError: 
+                                                                       seed 2: NotImplementedError: 
+stress: loss 40%                FAIL       nan         nan       nan   seed 0: NotImplementedError: 
+                                                                       seed 1: NotImplementedError: 
+                                                                       seed 2: NotImplementedError: 
+
+SOME SCENARIOS FAILED

@@ -1,0 +1,9 @@
+Live-demo verification — 30 October 2026
+Fresh local environment: Python 3.14.3, matplotlib 3.11.2.
+Working directory: extracted rdtsim_student project root.
+
+python run.py student.sr --loss 0.2 --corrupt 0.2 -n 4 --seed 1708 --trace
+PASS: exact match with output/demo/sr_trace.txt; 4/4 delivered.
+
+python run.py student.gbn --loss 0.2 --corrupt 0.2 -n 4 --seed 1708 --trace
+PASS: exact match with output/demo/gbn_trace.txt; 4/4 delivered.
