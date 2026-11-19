@@ -1,0 +1,11 @@
+grading student.gbn: workload 'streaming' (300 messages, constant arrivals), 3 seeds per scenario
+
+scenario                      result  overhead  throughput   p95 lat   late%   notes
+--------------------------------------------------------------------------------------
+perfect channel                 PASS      1.00      0.0304      10.0    0.0%   
+loss 10%                        PASS      1.36      0.0303      50.0    0.0%   
+corruption 10%                  PASS      1.35      0.0304      50.0    0.0%   
+loss 20% + corrupt 20%          FAIL      5.30      0.0281     994.3   73.6%   late fraction 0.736 > 0.05
+stress: loss 40%                FAIL      8.29      0.0208    4205.0   95.2%   late fraction 0.952 > 0.05
+
+SOME SCENARIOS FAILED

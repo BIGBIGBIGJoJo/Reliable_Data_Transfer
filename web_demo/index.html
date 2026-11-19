@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A live presentation of Go-Back-N and Selective Repeat, with protocol traces and four measured experiments.">
+  <title>Reliable Data Transfer | Live presentation</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to presentation</a>
+  <header class="app-header">
+    <a class="brand" href="#intro" aria-label="Reliable Data Transfer introduction"><span class="brand-mark">rdt<span>/</span></span><span class="brand-name">Reliable Data Transfer</span></a>
+    <span class="header-caption">Protocol presentation</span>
+    <div class="header-actions">
+      <button class="quiet-button" id="notes-toggle" aria-expanded="false" aria-controls="speaker-notes">Speaker notes</button>
+      <button class="quiet-button" id="theme-toggle" aria-label="Switch color theme">Dark mode</button>
+      <button class="outline-button" id="present-button">Present</button>
+    </div>
+  </header>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="sidebar-title">Presentation flow <span>10 min</span></div>
+      <nav class="chapter-nav" aria-label="Presentation sections">
+        <button data-section="intro" class="chapter active" aria-current="step"><span class="chapter-number">01</span><span><strong>Introduction</strong><small>How the protocols work</small></span><span class="chapter-time">2:00</span></button>
+        <button data-section="grading" class="chapter"><span class="chapter-number">02</span><span><strong>Both protocols pass</strong><small>Demo 1 · Live grading</small></span><span class="chapter-time">1:00</span></button>
+        <button data-section="traces" class="chapter"><span class="chapter-number">03</span><span><strong>Follow a packet</strong><small>Demo 2 · Trace walkthrough</small></span><span class="chapter-time">3:00</span></button>
+        <button data-section="experiments" class="chapter"><span class="chapter-number">04</span><span><strong>Experiment results</strong><small>Four questions, real data</small></span><span class="chapter-time">4:00</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="session-clock"><span>Presentation timer</span><output id="clock" aria-live="off">00:00</output></div>
+        <div class="clock-actions"><button class="text-button" id="clock-toggle">Start timer</button><button class="text-button muted" id="clock-reset">Reset</button></div>
+        <p class="keyboard-hint"><kbd>←</kbd> <kbd>→</kbd> Change section<br><kbd>N</kbd> Speaker notes <kbd>F</kbd> Fullscreen</p>
+      </div>
+    </aside>
+    <div class="content-shell">
+      <main id="main" tabindex="-1">
+        <section id="intro" class="scene" aria-labelledby="intro-title">
+          <div class="section-meta"><span>Introduction</span><span>About 2 minutes</span></div>
+          <div class="intro-layout">
+            <div class="intro-copy">
+              <h1 id="intro-title">Reliable delivery.<br><span>Unreliable channels.</span></h1>
+              <p class="lede">Two protocols. One promise: every message arrives exactly once, in order.</p>
+              <div class="team"><span class="team-label">Presented by</span><ul class="team-members"><li>LIU Sin Chun</li><li>MOK Ka Kit</li><li>YUEN Yiu Yeung</li></ul></div>
+              <div class="principles"><span>Checksums detect damage.</span><span>ACKs confirm progress.</span><span>Timers trigger recovery.</span></div>
+              <button class="primary-button" data-go="grading">Start the live demo <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="protocol-explainer">
+              <div class="segmented" role="group" aria-label="Protocol explanation"><button data-protocol="gbn" aria-pressed="true" class="selected">Go-Back-N</button><button data-protocol="sr" aria-pressed="false">Selective Repeat</button></div>
+              <div class="mechanism-header"><span class="protocol-label gbn-text" id="mechanism-label">GO-BACK-N</span><span class="small-label">One gap in the window</span></div>
+              <h2 id="mechanism-title">One timer.<br>The whole outstanding window.</h2>
+              <p id="mechanism-description">Cumulative ACKs confirm everything up to a sequence number. On timeout, resend every unacknowledged packet.</p>
+              <div class="packet-illustration" aria-label="Illustration of a lost packet">
+                <div class="packet-row-label"><span>Packets sent</span><span>Sequence number</span></div>
+                <div class="packet-row" id="sent-packets"></div>
+                <div class="channel-line"><span>Packet 1 is lost</span><span aria-hidden="true">↓</span></div>
+                <div class="packet-row-label"><span>Receiver</span><span id="receiver-rule">Accepts in order</span></div>
+                <div class="packet-row" id="received-packets"></div>
+                <div class="recovery-strip"><span>On timeout</span><strong id="recovery-label">Resend 1, 2, 3</strong></div>
+                <p class="diagram-caption">Illustration: ACK 0 arrives; packets 2 and 3 arrive after a gap.</p>
+              </div>
+              <div class="protocol-bottom"><span id="protocol-memory">Receiver keeps only the next expected sequence.</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="grading" class="scene" aria-labelledby="grading-title" hidden>
+          <div class="section-meta"><span>Demo 1</span><span>About 1 minute</span></div>
+          <div class="heading-with-action"><div><h1 id="grading-title">Correctness comes first.</h1><p class="lede">Default correctness checks: five channels, three seeds each. Optional latency and overhead limits are separate.</p></div><button id="run-both" class="primary-button">Run both protocols <span aria-hidden="true">↗</span></button></div>
+          <div class="grading-grid">
+            <article class="terminal-panel">
+              <div class="panel-heading"><h2><span class="series-line gbn-line"></span>Go-Back-N</h2><span class="run-status" id="status-grade_gbn" role="status">Ready to run</span></div>
+              <div class="command-row"><code id="command-grade_gbn">python grade.py student.gbn</code><button class="copy-button" data-copy="grade_gbn" aria-label="Copy Go-Back-N grading command">Copy</button></div>
+              <div class="terminal-output grade-output" id="output-grade_gbn" role="region" aria-label="Go-Back-N grading output" tabindex="0"><p class="empty-output">Run the command to see the live results.</p></div>
+              <div class="terminal-footer"><button class="outline-button" data-run="grade_gbn">Run GBN</button><button class="text-button muted" data-recording="grade_gbn">Use saved rehearsal</button></div>
+            </article>
+            <article class="terminal-panel">
+              <div class="panel-heading"><h2><span class="series-line sr-line"></span>Selective Repeat</h2><span class="run-status" id="status-grade_sr" role="status">Ready to run</span></div>
+              <div class="command-row"><code id="command-grade_sr">python grade.py student.sr</code><button class="copy-button" data-copy="grade_sr" aria-label="Copy Selective Repeat grading command">Copy</button></div>
+              <div class="terminal-output grade-output" id="output-grade_sr" role="region" aria-label="Selective Repeat grading output" tabindex="0"><p class="empty-output">Run the command to see the live results.</p></div>
+              <div class="terminal-footer"><button class="outline-button" data-run="grade_sr">Run SR</button><button class="text-button muted" data-recording="grade_sr">Use saved rehearsal</button></div>
+            </article>
+          </div>
+          <div class="overhead-section"><div><h2>Read the overhead column.</h2><p>Data packets sent per message.<br><strong>1.00</strong> means no retransmissions.</p></div><div class="overhead-comparison" id="overhead-comparison"><p class="muted">The comparison appears after both commands finish.</p></div></div>
+          <p class="takeaway"><span>Say it in one sentence</span>Go-Back-N resends more because a timeout repeats the outstanding window; Selective Repeat retries only unacknowledged packets.</p>
+        </section>
+
+        <section id="traces" class="scene" aria-labelledby="traces-title" hidden>
+          <div class="section-meta"><span>Demo 2</span><span>About 3 minutes</span></div>
+          <h1 id="traces-title">Follow the failure. Explain the recovery.</h1>
+          <p class="lede">Pick one error, then show how it was detected, what was resent, and when delivery happened.</p>
+          <div class="trace-toolbar"><div class="segmented" role="group" aria-label="Trace protocol"><button data-trace="gbn" class="selected" aria-pressed="true">Go-Back-N <span>seed 264</span></button><button data-trace="sr" aria-pressed="false">Selective Repeat <span>seed 251</span></button></div><div class="trace-settings"><span>Loss <b>20%</b></span><span>Corruption <b>20%</b></span><span>Messages <b>4</b></span></div></div>
+          <div class="trace-layout"><div class="trace-story"><h2 id="trace-story-title"></h2><p id="trace-story-intro"></p><div class="trace-cues" id="trace-cues"></div><p class="trace-caveat" id="trace-caveat"></p></div>
+            <div class="trace-console">
+              <div class="panel-heading"><h2>Trace output</h2><span class="run-status" id="trace-source" role="status">Ready to run</span></div>
+              <div class="command-row trace-command"><code id="trace-command"></code><button class="copy-button" id="trace-copy">Copy</button></div>
+              <div class="terminal-output trace-output" id="trace-output" role="region" aria-label="Packet trace output" tabindex="0"><p class="empty-output">Run this trace, then select a cue on the left.<br>The matching evidence will be highlighted here.</p></div>
+              <div class="terminal-footer"><button class="primary-button" id="run-trace">Run GBN trace</button><button class="text-button muted" id="trace-recording">Use saved rehearsal</button><span class="trace-line-count" id="trace-line-count"></span></div>
+            </div>
+          </div>
+          <div class="trace-key"><span><b>A</b> Sender</span><span><b>B</b> Receiver</span><span><b>chan</b> Unreliable channel</span><span><b>[time]</b> Simulated time units</span></div>
+        </section>
+
+        <section id="experiments" class="scene" aria-labelledby="experiments-title" hidden>
+          <div class="section-meta"><span>Experiment results</span><span>About 4 minutes</span></div>
+          <h1 id="experiments-title">What changes the tradeoff?</h1>
+          <p class="lede">500 messages per run. 10 seeds per setting. Figures from our measured results.</p>
+          <div class="experiment-tabs" role="group" aria-label="Choose experiment"><button data-experiment="0" class="selected" aria-pressed="true"><small>Experiment 1</small>Packet loss</button><button data-experiment="1" aria-pressed="false"><small>Experiment 2</small>Window size</button><button data-experiment="2" aria-pressed="false"><small>Experiment 3</small>Workload</button><button data-experiment="3" aria-pressed="false"><small>Experiment 4 · Completed</small>Timeout</button></div>
+          <div id="experiment-loading" class="loading-message" role="status">Loading experiment data…</div>
+          <div id="experiment-content" hidden>
+            <div class="experiment-heading"><h2 id="experiment-question"></h2><span id="experiment-fixed"></span></div>
+            <div class="results-layout"><div class="figure-area"><div class="chart-legend"><span><i class="series-line baseline-line"></i>Stop-and-wait</span><span><i class="series-line gbn-line"></i>Go-Back-N</span><span><i class="series-line sr-line"></i>Selective Repeat</span></div><div id="charts" class="charts"></div><div class="figure-actions"><button id="original-figure" class="text-button">Open original figure ↗</button><button id="data-toggle" class="text-button" aria-expanded="false" aria-controls="data-table">View data table</button><a id="csv-download" download>Download CSV</a></div></div><aside class="result-explanation"><div class="result-fact"><strong id="result-number"></strong><span id="result-number-label"></span></div><dl><dt>What we varied</dt><dd id="result-varied"></dd><dt>What the figure shows</dt><dd id="result-observed"></dd><dt>Why it behaves this way</dt><dd id="result-why"></dd></dl></aside></div>
+            <div id="data-table" class="data-table" hidden></div><p class="experiment-note" id="experiment-note"></p>
+          </div>
+        </section>
+        <aside id="speaker-notes" class="speaker-notes" hidden><div><h2>Speaker notes</h2><button class="text-button" id="close-notes">Close</button></div><p id="notes-content"></p></aside>
+      </main>
+      <footer class="presentation-footer"><button class="text-button" id="previous-section" disabled>← Previous</button><div class="section-position" id="section-position">Introduction <span>1 / 4</span></div><button class="next-button" id="next-section">Both protocols pass <span aria-hidden="true">→</span></button></footer>
+    </div>
+  </div>
+  <dialog id="figure-dialog" aria-labelledby="figure-dialog-title"><div class="dialog-header"><h2 id="figure-dialog-title">Original experiment figure</h2><button class="outline-button" id="close-figure">Close</button></div><img id="figure-image" alt=""><p>Original figure generated by evaluate.py. The interactive charts use the corresponding CSV.</p></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

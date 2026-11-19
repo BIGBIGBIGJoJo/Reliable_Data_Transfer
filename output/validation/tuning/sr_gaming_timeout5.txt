@@ -1,0 +1,13 @@
+python grade.py student.sr --workload gaming --max-late 0.05 --set TIMEOUT=5
+
+grading student.sr: workload 'gaming' (300 messages, poisson arrivals), 3 seeds per scenario
+
+scenario                      result  overhead  throughput   p95 lat   late%   notes
+--------------------------------------------------------------------------------------
+perfect channel                 PASS      3.99      0.0419      10.0    0.0%   
+loss 10%                        PASS      4.25      0.0419      15.0    0.0%   
+corruption 10%                  PASS      4.22      0.0419      15.0    0.0%   
+loss 20% + corrupt 20%          PASS      5.49      0.0419      23.3    0.0%   
+stress: loss 40%                PASS      6.51      0.0419      27.8    0.0%   
+
+ALL SCENARIOS PASSED

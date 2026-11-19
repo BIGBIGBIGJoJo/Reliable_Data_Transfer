@@ -1,0 +1,401 @@
+protocol,window,timeout,scenario,correct,overhead,late_percent
+gbn,2,5,perfect channel,True,3.96,0.0
+gbn,2,5,loss 10%,True,3.6759999999999997,0.1111111111111111
+gbn,2,5,corruption 10%,True,3.7380000000000004,0.4444444444444444
+gbn,2,5,loss 20% + corrupt 20%,True,4.76,4.555555555555555
+gbn,2,5,stress: loss 40%,True,5.588,12.444444444444445
+gbn,2,10,perfect channel,True,2.0,0.0
+gbn,2,10,loss 10%,True,2.2640000000000002,0.5555555555555556
+gbn,2,10,corruption 10%,True,2.2800000000000002,1.8888888888888888
+gbn,2,10,loss 20% + corrupt 20%,True,3.2840000000000003,22.22222222222222
+gbn,2,10,stress: loss 40%,True,4.0200000000000005,61.55555555555555
+gbn,2,15,perfect channel,True,1.98,0.0
+gbn,2,15,loss 10%,True,2.172,2.333333333333333
+gbn,2,15,corruption 10%,True,2.196,1.5555555555555556
+gbn,2,15,loss 20% + corrupt 20%,True,3.162,53.444444444444436
+gbn,2,15,stress: loss 40%,True,4.186,86.66666666666667
+gbn,2,20,perfect channel,True,1.02,0.0
+gbn,2,20,loss 10%,True,2.16,3.2222222222222223
+gbn,2,20,corruption 10%,True,2.12,3.0
+gbn,2,20,loss 20% + corrupt 20%,True,3.162,77.66666666666667
+gbn,2,20,stress: loss 40%,True,4.186,94.44444444444446
+gbn,2,21,perfect channel,True,1.0,0.0
+gbn,2,21,loss 10%,True,1.24,7.666666666666668
+gbn,2,21,corruption 10%,True,1.27,7.777777777777778
+gbn,2,21,loss 20% + corrupt 20%,True,2.2640000000000002,88.55555555555556
+gbn,2,21,stress: loss 40%,True,3.09,96.55555555555554
+gbn,2,25,perfect channel,True,1.0,0.0
+gbn,2,25,loss 10%,True,1.228,8.555555555555555
+gbn,2,25,corruption 10%,True,1.27,5.888888888888888
+gbn,2,25,loss 20% + corrupt 20%,True,2.282,94.77777777777777
+gbn,2,25,stress: loss 40%,True,3.09,96.55555555555554
+gbn,2,30,perfect channel,True,1.0,0.0
+gbn,2,30,loss 10%,True,1.228,14.11111111111111
+gbn,2,30,corruption 10%,True,1.27,15.666666666666664
+gbn,2,30,loss 20% + corrupt 20%,True,2.282,94.77777777777777
+gbn,2,30,stress: loss 40%,True,3.09,95.8888888888889
+gbn,2,40,perfect channel,True,1.0,0.0
+gbn,2,40,loss 10%,True,1.228,24.0
+gbn,2,40,corruption 10%,True,1.27,26.77777777777778
+gbn,2,40,loss 20% + corrupt 20%,True,2.282,98.22222222222223
+gbn,2,40,stress: loss 40%,True,3.09,98.88888888888889
+gbn,4,5,perfect channel,True,3.9200000000000004,0.0
+gbn,4,5,loss 10%,True,3.504,0.0
+gbn,4,5,corruption 10%,True,3.4619999999999997,0.0
+gbn,4,5,loss 20% + corrupt 20%,True,4.6899999999999995,0.0
+gbn,4,5,stress: loss 40%,True,5.744,1.1111111111111112
+gbn,4,10,perfect channel,True,2.0,0.0
+gbn,4,10,loss 10%,True,2.2960000000000003,0.0
+gbn,4,10,corruption 10%,True,2.192,0.0
+gbn,4,10,loss 20% + corrupt 20%,True,3.66,6.000000000000001
+gbn,4,10,stress: loss 40%,True,4.618,14.222222222222221
+gbn,4,15,perfect channel,True,1.9600000000000002,0.0
+gbn,4,15,loss 10%,True,2.216,0.0
+gbn,4,15,corruption 10%,True,2.224,0.0
+gbn,4,15,loss 20% + corrupt 20%,True,3.6480000000000006,12.888888888888891
+gbn,4,15,stress: loss 40%,True,4.9159999999999995,30.444444444444446
+gbn,4,20,perfect channel,True,1.04,0.0
+gbn,4,20,loss 10%,True,2.1759999999999997,0.33333333333333337
+gbn,4,20,corruption 10%,True,2.176,2.5555555555555554
+gbn,4,20,loss 20% + corrupt 20%,True,3.6480000000000006,24.77777777777778
+gbn,4,20,stress: loss 40%,True,4.9159999999999995,54.99999999999999
+gbn,4,21,perfect channel,True,1.0,0.0
+gbn,4,21,loss 10%,True,1.4620000000000002,2.3333333333333335
+gbn,4,21,corruption 10%,True,1.3960000000000001,4.111111111111112
+gbn,4,21,loss 20% + corrupt 20%,True,3.16,69.33333333333334
+gbn,4,21,stress: loss 40%,True,4.12,91.44444444444444
+gbn,4,25,perfect channel,True,1.0,0.0
+gbn,4,25,loss 10%,True,1.4620000000000002,3.4444444444444446
+gbn,4,25,corruption 10%,True,1.3880000000000001,1.7777777777777777
+gbn,4,25,loss 20% + corrupt 20%,True,3.1759999999999997,78.66666666666666
+gbn,4,25,stress: loss 40%,True,4.12,96.22222222222221
+gbn,4,30,perfect channel,True,1.0,0.0
+gbn,4,30,loss 10%,True,1.4620000000000002,8.444444444444443
+gbn,4,30,corruption 10%,True,1.3880000000000001,3.5555555555555554
+gbn,4,30,loss 20% + corrupt 20%,True,3.1759999999999997,90.11111111111111
+gbn,4,30,stress: loss 40%,True,4.12,94.11111111111111
+gbn,4,40,perfect channel,True,1.0,0.0
+gbn,4,40,loss 10%,True,1.4620000000000002,12.222222222222223
+gbn,4,40,corruption 10%,True,1.3880000000000001,8.666666666666668
+gbn,4,40,loss 20% + corrupt 20%,True,3.1759999999999997,96.88888888888889
+gbn,4,40,stress: loss 40%,True,4.12,98.11111111111111
+gbn,8,5,perfect channel,True,3.02,0.0
+gbn,8,5,loss 10%,True,3.492,0.0
+gbn,8,5,corruption 10%,True,3.5140000000000002,0.0
+gbn,8,5,loss 20% + corrupt 20%,True,6.476000000000001,0.0
+gbn,8,5,stress: loss 40%,True,8.114,0.33333333333333337
+gbn,8,10,perfect channel,True,1.9600000000000002,0.0
+gbn,8,10,loss 10%,True,2.4899999999999998,0.0
+gbn,8,10,corruption 10%,True,2.29,0.0
+gbn,8,10,loss 20% + corrupt 20%,True,6.282,3.7777777777777777
+gbn,8,10,stress: loss 40%,True,8.308,17.11111111111111
+gbn,8,15,perfect channel,True,1.08,0.0
+gbn,8,15,loss 10%,True,2.522,0.1111111111111111
+gbn,8,15,corruption 10%,True,2.3899999999999997,0.33333333333333337
+gbn,8,15,loss 20% + corrupt 20%,True,5.130000000000001,12.222222222222223
+gbn,8,15,stress: loss 40%,True,7.448,29.888888888888886
+gbn,8,20,perfect channel,True,1.08,0.0
+gbn,8,20,loss 10%,True,2.48,1.0
+gbn,8,20,corruption 10%,True,2.4539999999999997,1.0
+gbn,8,20,loss 20% + corrupt 20%,True,5.287999999999999,26.111111111111114
+gbn,8,20,stress: loss 40%,True,7.356,58.44444444444444
+gbn,8,21,perfect channel,True,1.0,0.0
+gbn,8,21,loss 10%,True,1.77,1.7777777777777777
+gbn,8,21,corruption 10%,True,1.6059999999999999,2.0
+gbn,8,21,loss 20% + corrupt 20%,True,5.438,67.55555555555554
+gbn,8,21,stress: loss 40%,True,7.287999999999999,89.66666666666666
+gbn,8,25,perfect channel,True,1.0,0.0
+gbn,8,25,loss 10%,True,1.832,2.111111111111111
+gbn,8,25,corruption 10%,True,1.6079999999999999,3.5555555555555554
+gbn,8,25,loss 20% + corrupt 20%,True,5.5,74.66666666666667
+gbn,8,25,stress: loss 40%,True,7.32,94.0
+gbn,8,30,perfect channel,True,1.0,0.0
+gbn,8,30,loss 10%,True,1.832,9.11111111111111
+gbn,8,30,corruption 10%,True,1.6079999999999999,5.333333333333334
+gbn,8,30,loss 20% + corrupt 20%,True,5.5,96.11111111111111
+gbn,8,30,stress: loss 40%,True,7.32,96.55555555555554
+gbn,8,40,perfect channel,True,1.0,0.0
+gbn,8,40,loss 10%,True,1.832,12.333333333333334
+gbn,8,40,corruption 10%,True,1.6079999999999999,10.777777777777779
+gbn,8,40,loss 20% + corrupt 20%,True,5.5,98.22222222222223
+gbn,8,40,stress: loss 40%,True,7.32,99.1111111111111
+gbn,16,5,perfect channel,True,1.33,0.0
+gbn,16,5,loss 10%,True,3.7920000000000003,0.0
+gbn,16,5,corruption 10%,True,3.5060000000000002,0.0
+gbn,16,5,loss 20% + corrupt 20%,True,10.274,0.0
+gbn,16,5,stress: loss 40%,True,13.358,0.33333333333333337
+gbn,16,10,perfect channel,True,1.11,0.0
+gbn,16,10,loss 10%,True,3.2439999999999998,0.0
+gbn,16,10,corruption 10%,True,3.038,0.0
+gbn,16,10,loss 20% + corrupt 20%,True,10.722,5.333333333333334
+gbn,16,10,stress: loss 40%,True,13.758,16.444444444444446
+gbn,16,15,perfect channel,True,1.16,0.0
+gbn,16,15,loss 10%,True,3.242,0.1111111111111111
+gbn,16,15,corruption 10%,True,2.616,0.33333333333333337
+gbn,16,15,loss 20% + corrupt 20%,True,9.966,9.333333333333334
+gbn,16,15,stress: loss 40%,True,14.368,37.77777777777778
+gbn,16,20,perfect channel,True,1.16,0.0
+gbn,16,20,loss 10%,True,2.944,1.0
+gbn,16,20,corruption 10%,True,2.8259999999999996,1.0
+gbn,16,20,loss 20% + corrupt 20%,True,9.314,27.666666666666668
+gbn,16,20,stress: loss 40%,True,12.962,59.88888888888889
+gbn,16,21,perfect channel,True,1.0,0.0
+gbn,16,21,loss 10%,True,2.424,1.7777777777777777
+gbn,16,21,corruption 10%,True,2.778,2.0
+gbn,16,21,loss 20% + corrupt 20%,True,11.166,60.55555555555555
+gbn,16,21,stress: loss 40%,True,12.358,88.55555555555556
+gbn,16,25,perfect channel,True,1.0,0.0
+gbn,16,25,loss 10%,True,2.424,2.111111111111111
+gbn,16,25,corruption 10%,True,2.778,3.5555555555555554
+gbn,16,25,loss 20% + corrupt 20%,True,11.632000000000001,68.0
+gbn,16,25,stress: loss 40%,True,12.044,94.55555555555556
+gbn,16,30,perfect channel,True,1.0,0.0
+gbn,16,30,loss 10%,True,2.424,6.0
+gbn,16,30,corruption 10%,True,2.778,4.333333333333334
+gbn,16,30,loss 20% + corrupt 20%,True,11.532,92.66666666666667
+gbn,16,30,stress: loss 40%,True,12.742,96.66666666666667
+gbn,16,40,perfect channel,True,1.0,0.0
+gbn,16,40,loss 10%,True,2.424,11.222222222222221
+gbn,16,40,corruption 10%,True,2.778,11.444444444444445
+gbn,16,40,loss 20% + corrupt 20%,True,11.532,97.33333333333333
+gbn,16,40,stress: loss 40%,True,12.742,99.1111111111111
+gbn,32,5,perfect channel,True,1.33,0.0
+gbn,32,5,loss 10%,True,4.3740000000000006,0.0
+gbn,32,5,corruption 10%,True,4.664,0.0
+gbn,32,5,loss 20% + corrupt 20%,True,16.918,0.0
+gbn,32,5,stress: loss 40%,True,26.48,0.33333333333333337
+gbn,32,10,perfect channel,True,1.11,0.0
+gbn,32,10,loss 10%,True,3.786,0.0
+gbn,32,10,corruption 10%,True,3.5159999999999996,0.0
+gbn,32,10,loss 20% + corrupt 20%,True,14.963999999999999,5.333333333333334
+gbn,32,10,stress: loss 40%,True,24.932,16.444444444444446
+gbn,32,15,perfect channel,True,1.16,0.0
+gbn,32,15,loss 10%,True,4.452,0.1111111111111111
+gbn,32,15,corruption 10%,True,3.9520000000000004,0.33333333333333337
+gbn,32,15,loss 20% + corrupt 20%,True,15.59,9.333333333333334
+gbn,32,15,stress: loss 40%,True,22.444,38.99999999999999
+gbn,32,20,perfect channel,True,1.21,0.0
+gbn,32,20,loss 10%,True,3.9619999999999997,1.0
+gbn,32,20,corruption 10%,True,4.726,1.0
+gbn,32,20,loss 20% + corrupt 20%,True,15.325999999999999,29.555555555555557
+gbn,32,20,stress: loss 40%,True,24.59,60.22222222222222
+gbn,32,21,perfect channel,True,1.0,0.0
+gbn,32,21,loss 10%,True,4.454,1.7777777777777777
+gbn,32,21,corruption 10%,True,3.934,2.0
+gbn,32,21,loss 20% + corrupt 20%,True,15.612,59.88888888888889
+gbn,32,21,stress: loss 40%,True,25.318,88.55555555555556
+gbn,32,25,perfect channel,True,1.0,0.0
+gbn,32,25,loss 10%,True,4.054,2.111111111111111
+gbn,32,25,corruption 10%,True,4.304,3.5555555555555554
+gbn,32,25,loss 20% + corrupt 20%,True,14.937999999999999,70.11111111111111
+gbn,32,25,stress: loss 40%,True,26.932,94.55555555555556
+gbn,32,30,perfect channel,True,1.0,0.0
+gbn,32,30,loss 10%,True,4.054,6.0
+gbn,32,30,corruption 10%,True,4.304,4.333333333333334
+gbn,32,30,loss 20% + corrupt 20%,True,15.388,84.22222222222221
+gbn,32,30,stress: loss 40%,True,25.356,96.66666666666667
+gbn,32,40,perfect channel,True,1.0,0.0
+gbn,32,40,loss 10%,True,4.054,11.222222222222221
+gbn,32,40,corruption 10%,True,4.304,11.444444444444445
+gbn,32,40,loss 20% + corrupt 20%,True,16.05,97.44444444444444
+gbn,32,40,stress: loss 40%,True,26.65,99.1111111111111
+sr,2,5,perfect channel,True,3.97,0.0
+sr,2,5,loss 10%,True,4.168,0.2222222222222222
+sr,2,5,corruption 10%,True,4.212000000000001,0.0
+sr,2,5,loss 20% + corrupt 20%,True,5.316,10.444444444444443
+sr,2,5,stress: loss 40%,True,6.476000000000001,23.22222222222222
+sr,2,10,perfect channel,True,1.9899999999999998,0.0
+sr,2,10,loss 10%,True,2.244,1.6666666666666667
+sr,2,10,corruption 10%,True,2.17,1.2222222222222223
+sr,2,10,loss 20% + corrupt 20%,True,3.482,46.88888888888889
+sr,2,10,stress: loss 40%,True,4.392,88.66666666666667
+sr,2,15,perfect channel,True,1.98,0.0
+sr,2,15,loss 10%,True,2.2039999999999997,3.7777777777777777
+sr,2,15,corruption 10%,True,2.2039999999999997,3.0
+sr,2,15,loss 20% + corrupt 20%,True,3.524,90.88888888888889
+sr,2,15,stress: loss 40%,True,4.406000000000001,97.00000000000001
+sr,2,20,perfect channel,True,1.98,0.0
+sr,2,20,loss 10%,True,2.1879999999999997,6.777777777777779
+sr,2,20,corruption 10%,True,2.232,4.777777777777778
+sr,2,20,loss 20% + corrupt 20%,True,3.508,94.22222222222221
+sr,2,20,stress: loss 40%,True,4.358,97.77777777777779
+sr,2,21,perfect channel,True,1.0,0.0
+sr,2,21,loss 10%,True,1.236,6.000000000000001
+sr,2,21,corruption 10%,True,1.214,6.777777777777779
+sr,2,21,loss 20% + corrupt 20%,True,2.374,95.8888888888889
+sr,2,21,stress: loss 40%,True,3.332,97.66666666666667
+sr,2,25,perfect channel,True,1.0,0.0
+sr,2,25,loss 10%,True,1.236,11.88888888888889
+sr,2,25,corruption 10%,True,1.214,10.444444444444445
+sr,2,25,loss 20% + corrupt 20%,True,2.374,96.77777777777777
+sr,2,25,stress: loss 40%,True,3.332,98.33333333333334
+sr,2,30,perfect channel,True,1.0,0.0
+sr,2,30,loss 10%,True,1.236,20.777777777777775
+sr,2,30,corruption 10%,True,1.184,9.444444444444445
+sr,2,30,loss 20% + corrupt 20%,True,2.3920000000000003,97.55555555555556
+sr,2,30,stress: loss 40%,True,3.332,98.22222222222223
+sr,2,40,perfect channel,True,1.0,0.0
+sr,2,40,loss 10%,True,1.232,34.111111111111114
+sr,2,40,corruption 10%,True,1.19,28.111111111111114
+sr,2,40,loss 20% + corrupt 20%,True,2.48,97.88888888888889
+sr,2,40,stress: loss 40%,True,3.29,98.55555555555556
+sr,4,5,perfect channel,True,3.95,0.0
+sr,4,5,loss 10%,True,4.188000000000001,0.0
+sr,4,5,corruption 10%,True,4.17,0.0
+sr,4,5,loss 20% + corrupt 20%,True,5.39,0.0
+sr,4,5,stress: loss 40%,True,6.35,1.2222222222222223
+sr,4,10,perfect channel,True,1.9899999999999998,0.0
+sr,4,10,loss 10%,True,2.226,0.0
+sr,4,10,corruption 10%,True,2.19,0.0
+sr,4,10,loss 20% + corrupt 20%,True,3.3880000000000003,5.555555555555556
+sr,4,10,stress: loss 40%,True,4.372,26.77777777777778
+sr,4,15,perfect channel,True,1.9600000000000002,0.0
+sr,4,15,loss 10%,True,2.186,0.0
+sr,4,15,corruption 10%,True,2.194,0.0
+sr,4,15,loss 20% + corrupt 20%,True,3.446,22.555555555555554
+sr,4,15,stress: loss 40%,True,4.412000000000001,66.11111111111111
+sr,4,20,perfect channel,True,1.9600000000000002,0.0
+sr,4,20,loss 10%,True,2.1719999999999997,0.33333333333333337
+sr,4,20,corruption 10%,True,2.196,0.4444444444444444
+sr,4,20,loss 20% + corrupt 20%,True,3.418,56.111111111111114
+sr,4,20,stress: loss 40%,True,4.462,88.77777777777779
+sr,4,21,perfect channel,True,1.0,0.0
+sr,4,21,loss 10%,True,1.226,0.0
+sr,4,21,corruption 10%,True,1.224,0.4444444444444444
+sr,4,21,loss 20% + corrupt 20%,True,2.4,56.888888888888886
+sr,4,21,stress: loss 40%,True,3.252,89.55555555555556
+sr,4,25,perfect channel,True,1.0,0.0
+sr,4,25,loss 10%,True,1.226,0.7777777777777778
+sr,4,25,corruption 10%,True,1.224,0.7777777777777778
+sr,4,25,loss 20% + corrupt 20%,True,2.4,75.66666666666667
+sr,4,25,stress: loss 40%,True,3.252,94.88888888888889
+sr,4,30,perfect channel,True,1.0,0.0
+sr,4,30,loss 10%,True,1.234,2.666666666666667
+sr,4,30,corruption 10%,True,1.216,3.111111111111111
+sr,4,30,loss 20% + corrupt 20%,True,2.476,80.55555555555557
+sr,4,30,stress: loss 40%,True,3.2479999999999998,97.22222222222221
+sr,4,40,perfect channel,True,1.0,0.0
+sr,4,40,loss 10%,True,1.232,3.3333333333333335
+sr,4,40,corruption 10%,True,1.222,7.333333333333333
+sr,4,40,loss 20% + corrupt 20%,True,2.478,96.44444444444446
+sr,4,40,stress: loss 40%,True,3.306,98.22222222222223
+sr,8,5,perfect channel,True,3.95,0.0
+sr,8,5,loss 10%,True,4.148,0.0
+sr,8,5,corruption 10%,True,4.146,0.0
+sr,8,5,loss 20% + corrupt 20%,True,5.4399999999999995,0.0
+sr,8,5,stress: loss 40%,True,6.212000000000001,0.0
+sr,8,10,perfect channel,True,1.9899999999999998,0.0
+sr,8,10,loss 10%,True,2.218,0.0
+sr,8,10,corruption 10%,True,2.228,0.0
+sr,8,10,loss 20% + corrupt 20%,True,3.436,0.2222222222222222
+sr,8,10,stress: loss 40%,True,4.444,4.666666666666667
+sr,8,15,perfect channel,True,1.9600000000000002,0.0
+sr,8,15,loss 10%,True,2.1740000000000004,0.0
+sr,8,15,corruption 10%,True,2.1439999999999997,0.0
+sr,8,15,loss 20% + corrupt 20%,True,3.47,6.333333333333334
+sr,8,15,stress: loss 40%,True,4.470000000000001,12.555555555555555
+sr,8,20,perfect channel,True,1.9600000000000002,0.0
+sr,8,20,loss 10%,True,2.202,0.33333333333333337
+sr,8,20,corruption 10%,True,2.162,0.0
+sr,8,20,loss 20% + corrupt 20%,True,3.5060000000000002,11.666666666666666
+sr,8,20,stress: loss 40%,True,4.256,39.111111111111114
+sr,8,21,perfect channel,True,1.0,0.0
+sr,8,21,loss 10%,True,1.236,0.0
+sr,8,21,corruption 10%,True,1.196,0.0
+sr,8,21,loss 20% + corrupt 20%,True,2.3920000000000003,10.666666666666668
+sr,8,21,stress: loss 40%,True,3.3520000000000003,37.55555555555556
+sr,8,25,perfect channel,True,1.0,0.0
+sr,8,25,loss 10%,True,1.236,1.0
+sr,8,25,corruption 10%,True,1.196,0.0
+sr,8,25,loss 20% + corrupt 20%,True,2.45,22.33333333333333
+sr,8,25,stress: loss 40%,True,3.3520000000000003,59.1111111111111
+sr,8,30,perfect channel,True,1.0,0.0
+sr,8,30,loss 10%,True,1.238,1.8888888888888888
+sr,8,30,corruption 10%,True,1.214,1.4444444444444446
+sr,8,30,loss 20% + corrupt 20%,True,2.524,44.77777777777778
+sr,8,30,stress: loss 40%,True,3.374,83.1111111111111
+sr,8,40,perfect channel,True,1.0,0.0
+sr,8,40,loss 10%,True,1.236,2.0
+sr,8,40,corruption 10%,True,1.216,1.4444444444444446
+sr,8,40,loss 20% + corrupt 20%,True,2.394,72.66666666666666
+sr,8,40,stress: loss 40%,True,3.3519999999999994,93.88888888888887
+sr,16,5,perfect channel,True,3.95,0.0
+sr,16,5,loss 10%,True,4.118,0.0
+sr,16,5,corruption 10%,True,4.142,0.0
+sr,16,5,loss 20% + corrupt 20%,True,5.338,0.0
+sr,16,5,stress: loss 40%,True,6.354,0.0
+sr,16,10,perfect channel,True,1.9899999999999998,0.0
+sr,16,10,loss 10%,True,2.234,0.0
+sr,16,10,corruption 10%,True,2.212,0.0
+sr,16,10,loss 20% + corrupt 20%,True,3.404,0.2222222222222222
+sr,16,10,stress: loss 40%,True,4.502,3.0
+sr,16,15,perfect channel,True,1.9600000000000002,0.0
+sr,16,15,loss 10%,True,2.16,0.0
+sr,16,15,corruption 10%,True,2.1719999999999997,0.0
+sr,16,15,loss 20% + corrupt 20%,True,3.252,3.888888888888889
+sr,16,15,stress: loss 40%,True,4.3420000000000005,7.444444444444444
+sr,16,20,perfect channel,True,1.94,0.0
+sr,16,20,loss 10%,True,2.2039999999999997,0.33333333333333337
+sr,16,20,corruption 10%,True,2.172,0.0
+sr,16,20,loss 20% + corrupt 20%,True,3.2920000000000003,8.444444444444445
+sr,16,20,stress: loss 40%,True,4.392,22.77777777777778
+sr,16,21,perfect channel,True,1.0,0.0
+sr,16,21,loss 10%,True,1.22,0.0
+sr,16,21,corruption 10%,True,1.21,0.0
+sr,16,21,loss 20% + corrupt 20%,True,2.534,9.777777777777779
+sr,16,21,stress: loss 40%,True,3.344,23.0
+sr,16,25,perfect channel,True,1.0,0.0
+sr,16,25,loss 10%,True,1.232,1.0
+sr,16,25,corruption 10%,True,1.224,0.0
+sr,16,25,loss 20% + corrupt 20%,True,2.4259999999999997,11.444444444444445
+sr,16,25,stress: loss 40%,True,3.364,24.555555555555557
+sr,16,30,perfect channel,True,1.0,0.0
+sr,16,30,loss 10%,True,1.228,1.8888888888888888
+sr,16,30,corruption 10%,True,1.204,1.4444444444444446
+sr,16,30,loss 20% + corrupt 20%,True,2.46,26.222222222222218
+sr,16,30,stress: loss 40%,True,3.354,50.22222222222222
+sr,16,40,perfect channel,True,1.0,0.0
+sr,16,40,loss 10%,True,1.228,2.0
+sr,16,40,corruption 10%,True,1.21,1.2222222222222223
+sr,16,40,loss 20% + corrupt 20%,True,2.386,39.88888888888889
+sr,16,40,stress: loss 40%,True,3.332,70.22222222222221
+sr,32,5,perfect channel,True,3.9300000000000006,0.0
+sr,32,5,loss 10%,True,4.118,0.0
+sr,32,5,corruption 10%,True,4.182,0.0
+sr,32,5,loss 20% + corrupt 20%,True,5.290000000000001,0.0
+sr,32,5,stress: loss 40%,True,6.176,0.0
+sr,32,10,perfect channel,True,1.9899999999999998,0.0
+sr,32,10,loss 10%,True,2.226,0.0
+sr,32,10,corruption 10%,True,2.2359999999999998,0.0
+sr,32,10,loss 20% + corrupt 20%,True,3.41,0.2222222222222222
+sr,32,10,stress: loss 40%,True,4.343999999999999,3.0
+sr,32,15,perfect channel,True,1.95,0.0
+sr,32,15,loss 10%,True,2.192,0.0
+sr,32,15,corruption 10%,True,2.166,0.0
+sr,32,15,loss 20% + corrupt 20%,True,3.258,3.888888888888889
+sr,32,15,stress: loss 40%,True,4.324,6.111111111111112
+sr,32,20,perfect channel,True,1.9,0.0
+sr,32,20,loss 10%,True,2.192,0.33333333333333337
+sr,32,20,corruption 10%,True,2.098,0.0
+sr,32,20,loss 20% + corrupt 20%,True,3.368,8.444444444444445
+sr,32,20,stress: loss 40%,True,4.220000000000001,23.333333333333332
+sr,32,21,perfect channel,True,1.0,0.0
+sr,32,21,loss 10%,True,1.22,0.0
+sr,32,21,corruption 10%,True,1.214,0.0
+sr,32,21,loss 20% + corrupt 20%,True,2.396,9.777777777777779
+sr,32,21,stress: loss 40%,True,3.2960000000000003,23.444444444444446
+sr,32,25,perfect channel,True,1.0,0.0
+sr,32,25,loss 10%,True,1.22,1.0
+sr,32,25,corruption 10%,True,1.198,0.0
+sr,32,25,loss 20% + corrupt 20%,True,2.274,11.11111111111111
+sr,32,25,stress: loss 40%,True,3.31,22.666666666666668
+sr,32,30,perfect channel,True,1.0,0.0
+sr,32,30,loss 10%,True,1.22,1.8888888888888888
+sr,32,30,corruption 10%,True,1.22,1.4444444444444446
+sr,32,30,loss 20% + corrupt 20%,True,2.322,25.333333333333336
+sr,32,30,stress: loss 40%,True,3.2039999999999997,52.22222222222223
+sr,32,40,perfect channel,True,1.0,0.0
+sr,32,40,loss 10%,True,1.222,2.0
+sr,32,40,corruption 10%,True,1.23,1.2222222222222223
+sr,32,40,loss 20% + corrupt 20%,True,2.466,38.00000000000001
+sr,32,40,stress: loss 40%,True,3.1799999999999997,55.77777777777778

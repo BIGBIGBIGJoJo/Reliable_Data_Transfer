@@ -1,0 +1,11 @@
+grading student.sr: workload 'bulk' (200 messages, constant arrivals), 5 seeds per scenario
+
+scenario                      result  overhead  throughput   p95 lat   notes
+------------------------------------------------------------------------------
+perfect channel                 PASS      1.00      0.4076     451.6   
+loss 10%                        PASS      1.23      0.1528    1191.5   
+corruption 10%                  PASS      1.22      0.1559    1215.4   
+loss 20% + corrupt 20%          PASS      2.46      0.0481    4011.2   
+stress: loss 40%                FAIL      3.40      0.0332    5671.4   overhead 3.40 > 3.0
+
+SOME SCENARIOS FAILED

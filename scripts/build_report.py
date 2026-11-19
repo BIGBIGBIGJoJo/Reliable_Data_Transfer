@@ -145,9 +145,47 @@ def footer(canvas, doc):
     canvas.line(42, height - 31, width - 42, height - 31)
     canvas.setFont("Helvetica", 8)
     canvas.setFillColor(colors.HexColor("#526779"))
-    canvas.drawString(42, 25, "COMP4322  /  Reliable Data Transfer  /  28 October 2026")
+    canvas.drawString(42, 25, "COMP4322  /  Reliable Data Transfer  /  19 November 2026")
     canvas.drawRightString(width - 42, 25, str(doc.page))
     canvas.restoreState()
+
+
+def grade_rows():
+    import re
+    results = []
+    for protocol in ("gbn", "sr"):
+        text = (OUT / "validation" / ("grade_" + protocol + ".txt")).read_text(encoding="utf-8")
+        if "ALL SCENARIOS PASSED" not in text:
+            raise ValueError("Current grading evidence must pass before building the report")
+        results.append([match.groups() for match in re.finditer(r"^(.+?)\s+(PASS|FAIL)\s+([0-9.]+)\s+[0-9.]+\s+[0-9.]+", text, re.M)])
+    assert len(results[0]) == len(results[1]) == 5
+    assert [r[0] for r in results[0]] == [r[0] for r in results[1]]
+    return [[a[0], a[1], a[2], b[1], b[2]] for a, b in zip(*results)]
+
+
+def audit_section():
+    import json
+    directory = OUT / "validation" / "grading_audit"
+    summaries = json.loads((directory / "summary.json").read_text(encoding="utf-8"))
+    with (directory / "scenarios.csv").open(encoding="utf-8", newline="") as source:
+        scenarios = list(csv.DictReader(source))
+    rows = []
+    for protocol in ("gbn", "sr"):
+        for workload in ("custom", "bulk", "streaming", "gaming", "chat"):
+            policies = {r["policy"]: str(r["passed"]) + "/5" for r in summaries if r["protocol"] == protocol and r["workload"] == workload}
+            rows.append([protocol.upper(), workload, policies["correctness"], policies.get("late_5_percent", "N/A"), policies["overhead_3"]])
+    gaming = []
+    for name in [r["scenario"] for r in scenarios if r["protocol"] == "gbn" and r["workload"] == "gaming" and r["policy"] == "late_5_percent"]:
+        pair = [next(r for r in scenarios if r["protocol"] == protocol and r["workload"] == "gaming" and r["policy"] == "late_5_percent" and r["scenario"] == name) for protocol in ("gbn", "sr")]
+        gaming.append([name] + [r["late_percent"] + "% " + r["result"] for r in pair])
+    return [p("Expanded grading audit: correctness vs performance", "SectionRDT"),
+        p("The earlier verification covered only default correctness grading. This audit checks both protocols across all five built-in channels and all four named workloads, plus the default custom workload. It also runs the user's 5% lateness limit on every workload with a deadline and the documented overhead limit of 3 with five seeds. All 26 commands, 130 scenario-policy checks and 490 seeded runs are recorded."),
+        table(["Protocol", "Workload", "Correctness", "Late <=5%", "Overhead <=3"], rows, [65, 100, 110, 110, 126]), Spacer(1, 10),
+        p("Cells count passing channel scenarios out of five. Correctness and lateness checks use seeds 0-2; overhead checks use seeds 0-4. N/A means no workload deadline. Both protocols pass all delivery-correctness checks, but neither passes every optional performance constraint."),
+        p("Gaming with --max-late 0.05", "SectionRDT"),
+        table(["Channel scenario", "GBN late / result", "SR late / result"], gaming, [235, 138, 138]), Spacer(1, 10),
+        p("The failures above are deadline misses, not missing, duplicated or out-of-order messages. Gaming has a 60-unit deadline; timeout is 40 and RTT is 20. Repeated faults and queueing can exceed the deadline. GBN's window retransmissions and discarded out-of-order packets increase delay. Passing reliability therefore does not imply passing a latency or overhead budget."),
+        p("No protocol settings or grading thresholds were changed to mask failures. The thresholds are measured mean limits, not guarantees over every packet or seed. Custom deadlines, window sizes, timeouts, arrivals and arbitrary seeds form an unbounded space; this audit covers the explicitly listed built-in combinations, not every possible configuration. Reproduce with python scripts/audit_grading.py (exit 1 correctly reports policy failures). Full commands, logs and per-scenario metrics are in output/validation/grading_audit/.", "SmallRDT"), PageBreak()]
 
 
 def main():
@@ -161,8 +199,10 @@ def main():
     plot_sweep(timeout, "timeout", "exp4_timeout")
     story = [p("Reliable Data Transfer", "TitleRDT"),
              p("Go-Back-N and Selective Repeat<br/>Implementation and Experiments 1-4", "SectionRDT"),
+             p("LIU Sin Chun / MOK Ka Kit / YUEN Yiu Yeung", "BodyRDT"),
+             p("Verification updated: 19 November 2026", "SmallRDT"),
              p("Executive summary", "SectionRDT"),
-             p("Both protocols deliver every message exactly once and in order across the supplied grading scenarios. "
+             p("Both protocols deliver every message exactly once and in order across the default correctness grading scenarios. Optional latency and overhead limits are separate requirements and do not all pass. "
                "Go-Back-N uses cumulative acknowledgments and one timer. Selective Repeat stores early packets and "
                "retransmits individual unacknowledged packets. All 520 experiment runs deliver correctly. "
                "In the bulk loss sweep, Selective Repeat uses less retransmission overhead than Go-Back-N. "
@@ -174,9 +214,9 @@ def main():
     story.append(table(["Requirement", "Completed evidence"], [
         [p("Go-Back-N", "CellRDT"), p("student/gbn.py: cumulative ACKs, one timer for the oldest outstanding packet, and retransmission of all outstanding packets on timeout.", "CellRDT")],
         [p("Selective Repeat", "CellRDT"), p("student/sr.py: individual ACKs, per-packet timers, bounded receiver buffering, and ordered delivery after a gap closes.", "CellRDT")],
-        [p("Correctness", "CellRDT"), p("Both supplied graders pass 15/15 runs. Ten regression tests cover loss, corruption, duplicate ACKs, sequence-window gaps, reordering and boundary workloads.", "CellRDT")],
+        [p("Correctness", "CellRDT"), p("Default graders: 15/15 runs each. All 16 tests pass. Expanded workload audit passes delivery correctness, but some optional latency and overhead limits fail; see the audit section.", "CellRDT")],
         [p("Experiments", "CellRDT"), p("Required Experiments 1-3 and optional Experiment 4 each include plots, numeric tables and explanations. The timeout sweep adds 140 runs; all 520 experiment runs deliver correctly.", "CellRDT")],
-        [p("Presentation and demos", "CellRDT"), p("PowerPoint with speaker notes, both live grading commands, and a rehearsed loss-recovery trace using seed 1708.", "CellRDT")],
+        [p("Presentation and demos", "CellRDT"), p("Web presentation with speaker notes, live grading, GBN seed 264 and SR seed 251 trace walkthroughs, and four experiment views.", "CellRDT")],
     ], [113, 398]))
     story += [Spacer(1, 13), p("Method", "SectionRDT"),
               p("Every experiment uses 500 messages and seeds 0-9. The one-way delay is 10 time units, "
@@ -286,13 +326,25 @@ def main():
                 "Each sweep has matching .png, .txt and .csv files. Python 3.8 or newer is required. "
                 "START_HERE.txt provides macOS, Linux and Windows setup commands. Recorded run versions "
                 "are retained in output/experiments/environment.txt; no environment is bundled."),
+              PageBreak(),
+              p("Implementation review and current verification", "SectionRDT"),
+              p("Reviewed and rerun on 19 November 2026. Both implementations meet the assignment requirements; no correctness defect was found in the reviewed code or tested cases. This is evidence for the tested behavior, not an exhaustive proof for all possible channel histories."),
+              p("GBN: the sender queues application messages, restricts sequence numbers to base + N, and retains unacknowledged packets. Valid cumulative ACKs advance the base and restart or stop the single timer. Timeout resends the entire outstanding window. The receiver delivers only its next expected valid packet, re-ACKing the highest contiguous sequence for duplicates, gaps and damaged data."),
+              p("SR: each outstanding packet has a tagged timer and an individual ACK. The sender advances its left window edge only across contiguous acknowledged positions. The receiver buffers valid packets only within its window, delivers contiguous data exactly once, and re-ACKs previously delivered packets. Corrupt and stale ACKs cannot incorrectly advance either sender."),
+              p("Default correctness grading results", "SectionRDT"),
+              table(["Scenario", "GBN", "Overhead", "SR", "Overhead"], grade_rows(), [215, 55, 65, 55, 61]),
+              Spacer(1, 10),
+              p("Each command ends with ALL SCENARIOS PASSED: five scenarios times three seeds, 15 runs per protocol and 30 total. The stress scenario includes 40% loss and 10% corruption. GBN resends more under faults because it repeats the outstanding window; SR retries only individual unacknowledged packets."),
+              p("The full unittest suite passes 16/16 tests: 10 protocol tests covering lost data/ACKs, corruption, duplicate/stale ACKs, receiver windows, reordering, empty and zero-delay workloads; plus 6 web-demo integration tests. Fresh logs are saved in output/validation/grade_gbn.txt, grade_sr.txt and unittest.txt. The 520 experiment runs are previously recorded results; they were not rerun for this verification update.", "SmallRDT"),
+              PageBreak(),
+              *audit_section(),
               p("Live demonstration", "SectionRDT"),
-              p("The PowerPoint and presentation_guide.txt include a timed presentation and both demos. "
-                "With loss=0.2, corruption=0.2, four messages and seed 1708, both protocols lose packet 1. "
-                "SR resends only packet 1 at t=41 and delivers the buffered sequence at t=51. GBN resends "
-                "packets 1-3 at t=60 and completes delivery at t=70. No corrupted packet is sampled in "
-                "these short traces, although corruption is enabled. This example illustrates the mechanism, "
-                "while the multi-seed experiments support the performance comparison."),
+              p("Run python web_demo/server.py. The web presentation follows introduction (2 minutes), live grading (1 minute), trace walkthroughs (3 minutes), and experiment results (4 minutes)."),
+              p("python run.py student.gbn --loss 0.2 --corrupt 0.2 -n 4 --seed 264 --trace", "CodeRDT"),
+              p("GBN: data packet 3 is corrupted at t=3 and rejected at t=13. ACK 1 restarts the oldest-packet timer at t=21. At t=61 the sender resends packets 2 and 3, both still unacknowledged. Packet 2 was already delivered at t=12; packet 3 is finally delivered at t=71. Cumulative ACK 3 clears both at t=81."),
+              p("python run.py student.sr --loss 0.2 --corrupt 0.2 -n 4 --seed 251 --trace", "CodeRDT"),
+              p("SR: message 1 is delivered at t=11, but ACK 1 is corrupted. The sender ignores it at t=21. Timer 1 fires at t=41 and resends only packet 1; that retry is corrupted, and the next retry at t=81 is lost. ACK 3 is separately lost and triggers its own retries. All four application messages were already delivered by t=13. Successful final acknowledgement recovery is not shown before the drain ends at t=113. Summary overhead 1.00 excludes these later retries because counters freeze at final delivery."),
+              p("The exact-command transcripts are in web_demo/recordings; integration tests verify they match fresh command output. Saved rehearsals are explicitly labeled as recorded in the web demo. Older output/demo traces use seed 1708 and are a separate illustration.", "SmallRDT"),
               p("Sources", "SectionRDT"),
               p("Project README.md, Steps 1-6, including optional Experiment 4; supplied rdtsim/core.py, rdtsim/cli.py, grade.py, evaluate.py "
                 "and example/stop_and_wait.py. Course background: Week 4 Ch3-TransportLayer.pdf and Week 5 "
@@ -302,7 +354,7 @@ def main():
                 "from the completed local runs.", "SmallRDT")]
     doc = SimpleDocTemplate(str(OUT / "reliable_data_transfer_report.pdf"), pagesize=A4,
                             rightMargin=42, leftMargin=42, topMargin=46, bottomMargin=44,
-                            title="Reliable Data Transfer - Experiments 1-4", author="COMP4322 project")
+                            title="Reliable Data Transfer - Experiments 1-4", author="LIU Sin Chun; MOK Ka Kit; YUEN Yiu Yeung")
     doc.build(story, onFirstPage=footer, onLaterPages=footer)
     print(OUT / "reliable_data_transfer_report.pdf")
 

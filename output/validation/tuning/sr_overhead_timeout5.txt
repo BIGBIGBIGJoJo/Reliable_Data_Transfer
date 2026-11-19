@@ -1,0 +1,13 @@
+python grade.py student.sr --seeds 5 --max-overhead 3 --set TIMEOUT=5
+
+grading student.sr: workload 'custom' (100 messages, constant arrivals), 5 seeds per scenario
+
+scenario                      result  overhead  throughput   p95 lat   notes
+------------------------------------------------------------------------------
+perfect channel                 FAIL      3.95      0.3953     142.0   overhead 3.95 > 3.0
+loss 10%                        FAIL      4.15      0.3550     174.2   overhead 4.15 > 3.0
+corruption 10%                  FAIL      4.15      0.3447     182.2   overhead 4.15 > 3.0
+loss 20% + corrupt 20%          FAIL      5.44      0.2191     340.6   overhead 5.44 > 3.0
+stress: loss 40%                FAIL      6.21      0.1786     462.8   overhead 6.21 > 3.0
+
+SOME SCENARIOS FAILED

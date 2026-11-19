@@ -1,0 +1,131 @@
+protocol,workload,policy,seeds,scenario,result,overhead,throughput,p95_latency,late_percent,notes
+gbn,custom,correctness,3,perfect channel,PASS,1.00,0.3953,142.0,,
+gbn,custom,correctness,3,loss 10%,PASS,1.76,0.1401,625.7,,
+gbn,custom,correctness,3,corruption 10%,PASS,1.56,0.1737,496.0,,
+gbn,custom,correctness,3,loss 20% + corrupt 20%,PASS,4.95,0.0360,2546.3,,
+gbn,custom,correctness,3,stress: loss 40%,PASS,7.11,0.0253,3750.3,,
+gbn,custom,overhead_3,5,perfect channel,PASS,1.00,0.3953,142.0,,
+gbn,custom,overhead_3,5,loss 10%,PASS,1.83,0.1327,653.0,,
+gbn,custom,overhead_3,5,corruption 10%,PASS,1.61,0.1633,510.2,,
+gbn,custom,overhead_3,5,loss 20% + corrupt 20%,FAIL,5.50,0.0330,2874.8,,overhead 5.50 > 3.0
+gbn,custom,overhead_3,5,stress: loss 40%,FAIL,7.32,0.0243,3888.4,,overhead 7.32 > 3.0
+gbn,bulk,correctness,3,perfect channel,PASS,1.00,0.4076,451.6,,
+gbn,bulk,correctness,3,loss 10%,PASS,1.84,0.1311,1464.4,,
+gbn,bulk,correctness,3,corruption 10%,PASS,1.80,0.1325,1431.5,,
+gbn,bulk,correctness,3,loss 20% + corrupt 20%,PASS,5.31,0.0344,5544.7,,
+gbn,bulk,correctness,3,stress: loss 40%,PASS,7.67,0.0233,8277.7,,
+gbn,bulk,overhead_3,5,perfect channel,PASS,1.00,0.4076,451.6,,
+gbn,bulk,overhead_3,5,loss 10%,PASS,1.88,0.1260,1487.3,,
+gbn,bulk,overhead_3,5,corruption 10%,PASS,1.80,0.1317,1435.5,,
+gbn,bulk,overhead_3,5,loss 20% + corrupt 20%,FAIL,5.54,0.0330,5863.3,,overhead 5.54 > 3.0
+gbn,bulk,overhead_3,5,stress: loss 40%,FAIL,7.87,0.0227,8467.1,,overhead 7.87 > 3.0
+gbn,streaming,correctness,3,perfect channel,PASS,1.00,0.0304,10.0,0.0,
+gbn,streaming,correctness,3,loss 10%,PASS,1.36,0.0303,50.0,0.0,
+gbn,streaming,correctness,3,corruption 10%,PASS,1.35,0.0304,50.0,0.0,
+gbn,streaming,correctness,3,loss 20% + corrupt 20%,PASS,5.30,0.0281,994.3,73.6,
+gbn,streaming,correctness,3,stress: loss 40%,PASS,8.29,0.0208,4205.0,95.2,
+gbn,streaming,overhead_3,5,perfect channel,PASS,1.00,0.0304,10.0,0.0,
+gbn,streaming,overhead_3,5,loss 10%,PASS,1.35,0.0303,50.0,0.0,
+gbn,streaming,overhead_3,5,corruption 10%,PASS,1.33,0.0304,50.0,0.0,
+gbn,streaming,overhead_3,5,loss 20% + corrupt 20%,FAIL,5.08,0.0287,867.6,71.5,overhead 5.08 > 3.0
+gbn,streaming,overhead_3,5,stress: loss 40%,FAIL,7.95,0.0217,3699.6,94.7,overhead 7.95 > 3.0
+gbn,streaming,late_5_percent,3,perfect channel,PASS,1.00,0.0304,10.0,0.0,
+gbn,streaming,late_5_percent,3,loss 10%,PASS,1.36,0.0303,50.0,0.0,
+gbn,streaming,late_5_percent,3,corruption 10%,PASS,1.35,0.0304,50.0,0.0,
+gbn,streaming,late_5_percent,3,loss 20% + corrupt 20%,FAIL,5.30,0.0281,994.3,73.6,late fraction 0.736 > 0.05
+gbn,streaming,late_5_percent,3,stress: loss 40%,FAIL,8.29,0.0208,4205.0,95.2,late fraction 0.952 > 0.05
+gbn,gaming,correctness,3,perfect channel,PASS,1.00,0.0419,10.0,0.0,
+gbn,gaming,correctness,3,loss 10%,PASS,1.42,0.0419,98.8,12.3,
+gbn,gaming,correctness,3,corruption 10%,PASS,1.46,0.0417,77.9,10.8,
+gbn,gaming,correctness,3,loss 20% + corrupt 20%,PASS,5.60,0.0317,2200.8,98.2,
+gbn,gaming,correctness,3,stress: loss 40%,PASS,8.13,0.0216,6495.1,99.1,
+gbn,gaming,overhead_3,5,perfect channel,PASS,1.00,0.0427,10.0,0.0,
+gbn,gaming,overhead_3,5,loss 10%,PASS,1.43,0.0426,93.2,11.2,
+gbn,gaming,overhead_3,5,corruption 10%,PASS,1.46,0.0424,83.5,11.7,
+gbn,gaming,overhead_3,5,loss 20% + corrupt 20%,FAIL,5.61,0.0315,2524.6,97.8,overhead 5.61 > 3.0
+gbn,gaming,overhead_3,5,stress: loss 40%,FAIL,8.12,0.0216,6651.9,98.2,overhead 8.12 > 3.0
+gbn,gaming,late_5_percent,3,perfect channel,PASS,1.00,0.0419,10.0,0.0,
+gbn,gaming,late_5_percent,3,loss 10%,FAIL,1.42,0.0419,98.8,12.3,late fraction 0.123 > 0.05
+gbn,gaming,late_5_percent,3,corruption 10%,FAIL,1.46,0.0417,77.9,10.8,late fraction 0.108 > 0.05
+gbn,gaming,late_5_percent,3,loss 20% + corrupt 20%,FAIL,5.60,0.0317,2200.8,98.2,late fraction 0.982 > 0.05
+gbn,gaming,late_5_percent,3,stress: loss 40%,FAIL,8.13,0.0216,6495.1,99.1,late fraction 0.991 > 0.05
+gbn,chat,correctness,3,perfect channel,PASS,1.00,0.0006,10.0,0.0,
+gbn,chat,correctness,3,loss 10%,PASS,1.24,0.0006,50.0,0.0,
+gbn,chat,correctness,3,corruption 10%,PASS,1.18,0.0006,36.7,0.0,
+gbn,chat,correctness,3,loss 20% + corrupt 20%,PASS,2.10,0.0006,90.0,0.0,
+gbn,chat,correctness,3,stress: loss 40%,PASS,3.03,0.0006,130.0,0.0,
+gbn,chat,overhead_3,5,perfect channel,PASS,1.00,0.0005,10.0,0.0,
+gbn,chat,overhead_3,5,loss 10%,PASS,1.23,0.0005,50.0,0.0,
+gbn,chat,overhead_3,5,corruption 10%,PASS,1.19,0.0005,34.0,0.0,
+gbn,chat,overhead_3,5,loss 20% + corrupt 20%,PASS,2.21,0.0005,106.0,0.0,
+gbn,chat,overhead_3,5,stress: loss 40%,FAIL,3.13,0.0005,130.0,0.0,overhead 3.13 > 3.0
+gbn,chat,late_5_percent,3,perfect channel,PASS,1.00,0.0006,10.0,0.0,
+gbn,chat,late_5_percent,3,loss 10%,PASS,1.24,0.0006,50.0,0.0,
+gbn,chat,late_5_percent,3,corruption 10%,PASS,1.18,0.0006,36.7,0.0,
+gbn,chat,late_5_percent,3,loss 20% + corrupt 20%,PASS,2.10,0.0006,90.0,0.0,
+gbn,chat,late_5_percent,3,stress: loss 40%,PASS,3.03,0.0006,130.0,0.0,
+sr,custom,correctness,3,perfect channel,PASS,1.00,0.3953,142.0,,
+sr,custom,correctness,3,loss 10%,PASS,1.24,0.1498,539.3,,
+sr,custom,correctness,3,corruption 10%,PASS,1.20,0.1705,486.7,,
+sr,custom,correctness,3,loss 20% + corrupt 20%,PASS,2.32,0.0521,1710.7,,
+sr,custom,correctness,3,stress: loss 40%,PASS,3.38,0.0359,2702.7,,
+sr,custom,overhead_3,5,perfect channel,PASS,1.00,0.3953,142.0,,
+sr,custom,overhead_3,5,loss 10%,PASS,1.24,0.1539,518.8,,
+sr,custom,overhead_3,5,corruption 10%,PASS,1.22,0.1647,507.8,,
+sr,custom,overhead_3,5,loss 20% + corrupt 20%,PASS,2.39,0.0507,1801.4,,
+sr,custom,overhead_3,5,stress: loss 40%,FAIL,3.35,0.0338,2895.4,,overhead 3.35 > 3.0
+sr,bulk,correctness,3,perfect channel,PASS,1.00,0.4076,451.6,,
+sr,bulk,correctness,3,loss 10%,PASS,1.23,0.1559,1178.3,,
+sr,bulk,correctness,3,corruption 10%,PASS,1.22,0.1551,1218.1,,
+sr,bulk,correctness,3,loss 20% + corrupt 20%,PASS,2.47,0.0472,4077.9,,
+sr,bulk,correctness,3,stress: loss 40%,PASS,3.28,0.0344,5531.3,,
+sr,bulk,overhead_3,5,perfect channel,PASS,1.00,0.4076,451.6,,
+sr,bulk,overhead_3,5,loss 10%,PASS,1.23,0.1528,1191.5,,
+sr,bulk,overhead_3,5,corruption 10%,PASS,1.22,0.1559,1215.4,,
+sr,bulk,overhead_3,5,loss 20% + corrupt 20%,PASS,2.46,0.0481,4011.2,,
+sr,bulk,overhead_3,5,stress: loss 40%,FAIL,3.40,0.0332,5671.4,,overhead 3.40 > 3.0
+sr,streaming,correctness,3,perfect channel,PASS,1.00,0.0304,10.0,0.0,
+sr,streaming,correctness,3,loss 10%,PASS,1.23,0.0304,50.0,0.0,
+sr,streaming,correctness,3,corruption 10%,PASS,1.20,0.0304,50.0,0.0,
+sr,streaming,correctness,3,loss 20% + corrupt 20%,PASS,2.44,0.0302,184.0,7.4,
+sr,streaming,correctness,3,stress: loss 40%,PASS,3.37,0.0286,881.0,65.9,
+sr,streaming,overhead_3,5,perfect channel,PASS,1.00,0.0304,10.0,0.0,
+sr,streaming,overhead_3,5,loss 10%,PASS,1.23,0.0304,50.0,0.0,
+sr,streaming,overhead_3,5,corruption 10%,PASS,1.20,0.0304,50.0,0.0,
+sr,streaming,overhead_3,5,loss 20% + corrupt 20%,PASS,2.44,0.0302,182.6,7.1,
+sr,streaming,overhead_3,5,stress: loss 40%,FAIL,3.41,0.0291,750.4,64.9,overhead 3.41 > 3.0
+sr,streaming,late_5_percent,3,perfect channel,PASS,1.00,0.0304,10.0,0.0,
+sr,streaming,late_5_percent,3,loss 10%,PASS,1.23,0.0304,50.0,0.0,
+sr,streaming,late_5_percent,3,corruption 10%,PASS,1.20,0.0304,50.0,0.0,
+sr,streaming,late_5_percent,3,loss 20% + corrupt 20%,FAIL,2.44,0.0302,184.0,7.4,late fraction 0.074 > 0.05
+sr,streaming,late_5_percent,3,stress: loss 40%,FAIL,3.37,0.0286,881.0,65.9,late fraction 0.659 > 0.05
+sr,gaming,correctness,3,perfect channel,PASS,1.00,0.0419,10.0,0.0,
+sr,gaming,correctness,3,loss 10%,PASS,1.23,0.0419,50.0,2.0,
+sr,gaming,correctness,3,corruption 10%,PASS,1.21,0.0419,50.0,1.4,
+sr,gaming,correctness,3,loss 20% + corrupt 20%,PASS,2.48,0.0414,362.5,72.7,
+sr,gaming,correctness,3,stress: loss 40%,PASS,3.51,0.0311,2343.4,93.9,
+sr,gaming,overhead_3,5,perfect channel,PASS,1.00,0.0427,10.0,0.0,
+sr,gaming,overhead_3,5,loss 10%,PASS,1.23,0.0426,50.0,1.8,
+sr,gaming,overhead_3,5,corruption 10%,PASS,1.21,0.0427,50.0,1.7,
+sr,gaming,overhead_3,5,loss 20% + corrupt 20%,PASS,2.46,0.0422,366.4,74.7,
+sr,gaming,overhead_3,5,stress: loss 40%,FAIL,3.50,0.0309,2567.0,95.5,overhead 3.50 > 3.0
+sr,gaming,late_5_percent,3,perfect channel,PASS,1.00,0.0419,10.0,0.0,
+sr,gaming,late_5_percent,3,loss 10%,PASS,1.23,0.0419,50.0,2.0,
+sr,gaming,late_5_percent,3,corruption 10%,PASS,1.21,0.0419,50.0,1.4,
+sr,gaming,late_5_percent,3,loss 20% + corrupt 20%,FAIL,2.48,0.0414,362.5,72.7,late fraction 0.727 > 0.05
+sr,gaming,late_5_percent,3,stress: loss 40%,FAIL,3.51,0.0311,2343.4,93.9,late fraction 0.939 > 0.05
+sr,chat,correctness,3,perfect channel,PASS,1.00,0.0006,10.0,0.0,
+sr,chat,correctness,3,loss 10%,PASS,1.24,0.0006,50.0,0.0,
+sr,chat,correctness,3,corruption 10%,PASS,1.23,0.0006,50.0,0.0,
+sr,chat,correctness,3,loss 20% + corrupt 20%,PASS,2.19,0.0006,90.0,0.0,
+sr,chat,correctness,3,stress: loss 40%,PASS,3.28,0.0006,156.7,0.0,
+sr,chat,overhead_3,5,perfect channel,PASS,1.00,0.0005,10.0,0.0,
+sr,chat,overhead_3,5,loss 10%,PASS,1.23,0.0005,50.0,0.0,
+sr,chat,overhead_3,5,corruption 10%,PASS,1.21,0.0005,42.0,0.0,
+sr,chat,overhead_3,5,loss 20% + corrupt 20%,PASS,2.32,0.0005,98.0,0.0,
+sr,chat,overhead_3,5,stress: loss 40%,FAIL,3.40,0.0005,154.0,0.0,overhead 3.40 > 3.0
+sr,chat,late_5_percent,3,perfect channel,PASS,1.00,0.0006,10.0,0.0,
+sr,chat,late_5_percent,3,loss 10%,PASS,1.24,0.0006,50.0,0.0,
+sr,chat,late_5_percent,3,corruption 10%,PASS,1.23,0.0006,50.0,0.0,
+sr,chat,late_5_percent,3,loss 20% + corrupt 20%,PASS,2.19,0.0006,90.0,0.0,
+sr,chat,late_5_percent,3,stress: loss 40%,PASS,3.28,0.0006,156.7,0.0,

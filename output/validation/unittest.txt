@@ -8,8 +8,14 @@ test_small_and_large_windows_survive_reordering_and_short_timeout (test_protocol
 test_sr_lost_ack_retransmits_without_redelivery_and_holds_window (test_protocols.RecoveryTests.test_sr_lost_ack_retransmits_without_redelivery_and_holds_window) ... ok
 test_sr_lost_data_retransmits_only_missing_packet (test_protocols.RecoveryTests.test_sr_lost_data_retransmits_only_missing_packet) ... ok
 test_zero_delay_burst_delivers_every_message (test_protocols.RecoveryTests.test_zero_delay_burst_delivers_every_message) ... ok
+test_all_four_live_commands_and_rehearsals_agree (test_web_demo.WebDemoTests.test_all_four_live_commands_and_rehearsals_agree) ... ok
+test_does_not_serve_repository_or_server_source (test_web_demo.WebDemoTests.test_does_not_serve_repository_or_server_source) ... ok
+test_experiments_include_all_520_recorded_runs (test_web_demo.WebDemoTests.test_experiments_include_all_520_recorded_runs) ... ok
+test_home_contains_requested_group_and_sequence (test_web_demo.WebDemoTests.test_home_contains_requested_group_and_sequence) ... ok
+test_rejects_arbitrary_commands_and_bad_payloads (test_web_demo.WebDemoTests.test_rejects_arbitrary_commands_and_bad_payloads) ... ok
+test_rejects_foreign_origins_and_hosts (test_web_demo.WebDemoTests.test_rejects_foreign_origins_and_hosts) ... ok
 
 ----------------------------------------------------------------------
-Ran 10 tests in 0.029s
+Ran 16 tests in 3.474s
 
 OK

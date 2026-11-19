@@ -1,0 +1,11 @@
+grading student.gbn: workload 'gaming' (300 messages, poisson arrivals), 3 seeds per scenario
+
+scenario                      result  overhead  throughput   p95 lat   late%   notes
+--------------------------------------------------------------------------------------
+perfect channel                 PASS      1.00      0.0419      10.0    0.0%   
+loss 10%                        FAIL      1.42      0.0419      98.8   12.3%   late fraction 0.123 > 0.05
+corruption 10%                  FAIL      1.46      0.0417      77.9   10.8%   late fraction 0.108 > 0.05
+loss 20% + corrupt 20%          FAIL      5.60      0.0317    2200.8   98.2%   late fraction 0.982 > 0.05
+stress: loss 40%                FAIL      8.13      0.0216    6495.1   99.1%   late fraction 0.991 > 0.05
+
+SOME SCENARIOS FAILED

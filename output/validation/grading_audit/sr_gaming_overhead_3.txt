@@ -1,0 +1,11 @@
+grading student.sr: workload 'gaming' (300 messages, poisson arrivals), 5 seeds per scenario
+
+scenario                      result  overhead  throughput   p95 lat   late%   notes
+--------------------------------------------------------------------------------------
+perfect channel                 PASS      1.00      0.0427      10.0    0.0%   
+loss 10%                        PASS      1.23      0.0426      50.0    1.8%   
+corruption 10%                  PASS      1.21      0.0427      50.0    1.7%   
+loss 20% + corrupt 20%          PASS      2.46      0.0422     366.4   74.7%   
+stress: loss 40%                FAIL      3.50      0.0309    2567.0   95.5%   overhead 3.50 > 3.0
+
+SOME SCENARIOS FAILED

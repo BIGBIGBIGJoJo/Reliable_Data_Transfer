@@ -1,0 +1,11 @@
+grading student.gbn: workload 'chat' (90 messages, bursty arrivals), 3 seeds per scenario
+
+scenario                      result  overhead  throughput   p95 lat   late%   notes
+--------------------------------------------------------------------------------------
+perfect channel                 PASS      1.00      0.0006      10.0    0.0%   
+loss 10%                        PASS      1.24      0.0006      50.0    0.0%   
+corruption 10%                  PASS      1.18      0.0006      36.7    0.0%   
+loss 20% + corrupt 20%          PASS      2.10      0.0006      90.0    0.0%   
+stress: loss 40%                PASS      3.03      0.0006     130.0    0.0%   
+
+ALL SCENARIOS PASSED
