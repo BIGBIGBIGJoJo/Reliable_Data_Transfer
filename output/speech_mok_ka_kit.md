@@ -24,6 +24,4 @@ That retry is corrupted, and another retry at time 81 is lost. Packet 3 has a se
 
 Message 1 was already delivered at time 11, and all four messages had reached the application by time 13. These retries happen after delivery.
 
-The simulator continues for a drain period, but this trace ends before the missing acknowledgements are successfully recovered. The summary stops counting when the final message is delivered. That is why it reports an overhead of 1.00 even though the trace includes later retries.
-
-Yiu Yeung will compare the protocols across our experiments.
+Next we will compare the protocols across our experiments.
